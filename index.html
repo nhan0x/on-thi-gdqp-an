@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Ôn thi GDQP-AN — 7 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #F5F7FA;
+    --surface: #FFFFFF;
+    --surface-muted: #F1F5F9;
+    --hairline: rgba(15, 23, 42, 0.07);
+    --hairline-strong: rgba(15, 23, 42, 0.13);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+
+    --brand: #2563EB;
+    --brand-soft: #EFF6FF;
+    --brand-ink: #1D4ED8;
+
+    --ok: #10B981;
+    --ok-soft: #ECFDF5;
+    --ok-ink: #065F46;
+    --ok-ring: #34D399;
+
+    --err: #EF4444;
+    --err-soft: #FEF2F2;
+    --err-ink: #991B1B;
+    --err-ring: #F87171;
+
+    --warn-soft: #FFF7ED;
+    --warn-ink: #C2410C;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100dvh;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ========================================
+     HOME SCREEN — MOBILE BENTO LAYOUT
+     ======================================== */
+  .home-wrap {
+    padding: calc(20px + var(--safe-top)) 16px calc(28px + var(--safe-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hero-header {
+    padding: 4px 2px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+
+  .hero-reset {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    padding: 6px 10px;
+    border-radius: 99px;
+  }
+
+  .hero-reset:active {
+    background: var(--surface-muted);
+    color: var(--ink-2);
+  }
+
+  /* Segmented Settings Strip */
+  .prefs-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pref-btn {
+    padding: 9px 6px;
+    border-radius: 11px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 80ms ease;
+    white-space: nowrap;
+  }
+
+  .pref-btn:active {
+    transform: scale(0.97);
+  }
+
+  .pref-btn[aria-pressed="true"] {
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+  }
+
+  .pref-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #CBD5E1;
+    flex-shrink: 0;
+  }
+
+  .pref-btn[aria-pressed="true"] .pref-indicator {
+    background: var(--brand);
+  }
+
+  /* 7-Quiz Bento Grid (All 7 visible at a glance on mobile!) */
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .quiz-tile {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 112px;
+    transition: transform 80ms ease, border-color 120ms ease;
+  }
+
+  .quiz-tile:active {
+    transform: scale(0.975);
+    border-color: var(--brand);
+  }
+
+  /* Quiz 7 spans full width cleanly at the bottom of the 2-col grid */
+  .quiz-tile.span-full {
+    grid-column: 1 / -1;
+    min-height: 82px;
+    flex-direction: row;
+    align-items: center;
+    padding: 16px 18px;
+  }
+
+  .quiz-tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .quiz-index {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--surface-muted);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .quiz-tile.done .quiz-index {
+    background: var(--ok-soft);
+    color: var(--ok-ink);
+  }
+
+  .quiz-status {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-3);
+    background: var(--surface-muted);
+    padding: 3px 8px;
+    border-radius: 99px;
+  }
+
+  .quiz-tile.done .quiz-status {
+    background: var(--ok-soft);
+    color: var(--ok-ink);
+  }
+
+  .quiz-tile-title {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .quiz-tile-range {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .span-full-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .span-full-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ========================================
+     QUIZ SCREEN — CLEAN NATIVE MOBILE APP
+     ======================================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--canvas);
+    padding: calc(10px + var(--safe-top)) 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .top-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    flex-shrink: 0;
+    transition: transform 80ms ease;
+  }
+
+  .top-btn:active {
+    transform: scale(0.94);
+  }
+
+  .top-pill-center {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    transition: transform 80ms ease;
+  }
+
+  .top-pill-center:active {
+    transform: scale(0.96);
+  }
+
+  .top-pill-divider {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+
+  .top-pill-pts {
+    color: var(--brand);
+  }
+
+  .top-pill-streak {
+    color: var(--warn-ink);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Main Quiz Stage */
+  .quiz-stage {
+    flex: 1;
+    padding: 6px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    padding: 20px 18px 22px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .q-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .q-num-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .q-score-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ok-ink);
+    background: var(--ok-soft);
+    padding: 2px 9px;
+    border-radius: 99px;
+  }
+
+  .q-stem {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  /* Crisp Mobile-First Option Cards */
+  .options-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .opt-card {
+    width: 100%;
+    text-align: left;
+    min-height: 58px;
+    padding: 14px 14px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--hairline);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 80ms ease;
+  }
+
+  .opt-card:not(:disabled):active {
+    transform: scale(0.985);
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .opt-card:disabled {
+    cursor: default;
+  }
+
+  .opt-key {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--surface-muted);
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .opt-label {
+    flex: 1;
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .opt-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+
+  .opt-card.correct {
+    background: var(--ok-soft);
+    border-color: var(--ok);
+    box-shadow: none;
+  }
+
+  .opt-card.correct .opt-key {
+    background: var(--ok);
+    color: #fff;
+  }
+
+  .opt-card.correct .opt-label {
+    color: var(--ok-ink);
+    font-weight: 600;
+  }
+
+  .opt-card.correct .opt-check {
+    display: flex;
+    background: var(--ok);
+  }
+
+  .opt-card.wrong {
+    background: var(--err-soft);
+    border-color: var(--err);
+    box-shadow: none;
+  }
+
+  .opt-card.wrong .opt-key {
+    background: var(--err);
+    color: #fff;
+  }
+
+  .opt-card.wrong .opt-label {
+    color: var(--err-ink);
+    font-weight: 600;
+  }
+
+  .opt-card.wrong .opt-check {
+    display: flex;
+    background: var(--err);
+  }
+
+  .opt-card.dimmed {
+    opacity: 0.42;
+    box-shadow: none;
+  }
+
+  /* Bottom Action Dock */
+  .bottom-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    background: var(--surface);
+    border-top: 1px solid var(--hairline);
+    padding: 12px 14px calc(12px + var(--safe-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bottom-dock.is-correct {
+    background: var(--ok-soft);
+    border-top-color: #A7F3D0;
+  }
+
+  .bottom-dock.is-wrong {
+    background: var(--err-soft);
+    border-top-color: #FECACA;
+  }
+
+  .dock-feedback {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .bottom-dock.is-correct .dock-feedback {
+    display: flex;
+    color: var(--ok-ink);
+  }
+
+  .bottom-dock.is-wrong .dock-feedback {
+    display: flex;
+    color: var(--err-ink);
+  }
+
+  .dock-pts {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .dock-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dock-btn-ghost {
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 13px;
+    background: var(--surface-muted);
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 80ms ease;
+  }
+
+  .dock-btn-ghost:active:not(:disabled) { transform: scale(0.96); }
+  .dock-btn-ghost:disabled { opacity: 0.35; }
+
+  .dock-btn-primary {
+    flex: 1;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 80ms ease;
+  }
+
+  .dock-btn-primary:active { transform: scale(0.98); }
+  .bottom-dock.is-correct .dock-btn-primary { background: var(--ok); }
+  .bottom-dock.is-wrong .dock-btn-primary { background: var(--err); }
+
+  /* ========================================
+     LIST MODE
+     ======================================== */
+  .list-wrap {
+    padding: 6px 14px calc(32px + var(--safe-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .list-block {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .list-block .q-stem { font-size: 0.98rem; }
+  .list-block .opt-card {
+    min-height: 48px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    box-shadow: none;
+    background: var(--canvas);
+  }
+  .list-block .opt-card.correct { background: var(--ok-soft); }
+  .list-block .opt-card.wrong { background: var(--err-soft); }
+
+  /* ========================================
+     RESULT & REVIEW SCREEN
+     ======================================== */
+  .result-wrap {
+    padding: 8px 14px calc(36px + var(--safe-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .result-hero {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 24px;
+    padding: 26px 18px 20px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 116px;
+    height: 116px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .ring-svg {
+    transform: rotate(-90deg);
+  }
+
+  .ring-label {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ring-pct {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .ring-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+
+  .result-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .result-pts {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+
+  .metrics-row {
+    width: 100%;
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .metric-box {
+    background: var(--canvas);
+    border-radius: 14px;
+    padding: 11px 8px;
+  }
+
+  .metric-val {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .metric-val.ok { color: var(--ok-ink); }
+  .metric-val.err { color: var(--err-ink); }
+  .metric-val.warn { color: var(--warn-ink); }
+
+  .metric-name {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .result-cta {
+    width: 100%;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cta-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 80ms ease;
+  }
+
+  .cta-btn:active { transform: scale(0.98); }
+  .cta-dark { background: var(--ink); color: #fff; }
+  .cta-brand { background: var(--brand); color: #fff; }
+  .cta-red { background: var(--err-soft); color: var(--err-ink); }
+  .cta-soft { background: var(--surface-muted); color: var(--ink); }
+
+  /* Review List */
+  .review-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 2px 0;
+  }
+
+  .review-heading {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .seg-tabs {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 99px;
+    padding: 3px;
+    display: flex;
+    gap: 2px;
+  }
+
+  .seg-tab {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    padding: 5px 10px;
+    border-radius: 99px;
+  }
+
+  .seg-tab.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .review-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 14px 15px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .review-q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .review-q-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-3);
+  }
+
+  .review-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+
+  .review-pill.ok { background: var(--ok-soft); color: var(--ok-ink); }
+  .review-pill.bad { background: var(--err-soft); color: var(--err-ink); }
+
+  .review-stem {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .review-ans-row {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    padding: 8px 10px;
+    border-radius: 10px;
+    margin-top: 6px;
+  }
+
+  .review-ans-row.ok { background: var(--ok-soft); color: var(--ok-ink); font-weight: 600; }
+  .review-ans-row.bad { background: var(--err-soft); color: var(--err-ink); text-decoration: line-through; }
+
+  /* ========================================
+     QUESTION JUMP BOTTOM SHEET
+     ======================================== */
+  .sheet-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.36);
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .sheet-panel {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 12px 18px calc(22px + var(--safe-bottom));
+    max-height: 75dvh;
+    overflow-y: auto;
+  }
+
+  .sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 99px;
+    background: #CBD5E1;
+    margin: 0 auto 14px;
+  }
+
+  .sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .sheet-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .q-jump-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+
+  .q-jump-cell {
+    height: 42px;
+    border-radius: 12px;
+    background: var(--canvas);
+    border: 1.5px solid transparent;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-jump-cell.current {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+  }
+
+  .q-jump-cell.ok {
+    background: var(--ok-soft);
+    color: var(--ok-ink);
+  }
+
+  .q-jump-cell.bad {
+    background: var(--err-soft);
+    color: var(--err-ink);
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+const RAW_QUESTIONS = [["Chiến lược “Diễn biến hòa bình” là chiến lược cơ bản nhằm:", ["Lật đổ chế độ chính trị của các nước tiến bộ.", "Phá hoại nền kinh tế của các nước tiến bộ.", "Phá hoại nền văn hóa của các nước tiến bộ.", "Chế độ xã hội của các nước tiến bộ."], 0], ["Bạo loạn lật đổ được hiểu là:", ["Những hành động chống phá bằng bạo lực có tổ chức của lực lượng phản động.", "Những hành động chống phá bằng bạo lực không có tổ chức của lực lượng phản động.", "Những hành động gây rối làm mất trật tự an toàn xã hội của lực lượng phản động.", "Những hành động chống phá gây mất trật tự an toàn xã hội của lực lượng phản động."], 0], ["Chiến lược “Diễn biến hòa bình” sử dụng biện pháp nào là chính?", ["Phi quân sự", "Quân sự", "Kinh tế", "Chính trị"], 0], ["Mục tiêu nhất quán của chủ nghĩa đế quốc và các thế lực thù địch trong sử dụng chiến lược “Diễn biến hòa bình” đối với Việt Nam là:", ["Xóa bỏ vai trò lãnh đạo của Đảng, lái nước ta đi theo con đường chủ nghĩa tư bản và lệ thuộc vào chủ nghĩa đế quốc.", "Xóa bỏ chế độ xã hội chủ nghĩa, lái nước ta đi theo con đường chủ nghĩa tư bản và lệ thuộc vào chủ nghĩa đế quốc.", "Lái nước ta đi theo con đường chủ nghĩa tư bản và lệ thuộc vào chủ nghĩa đế quốc.", "Xóa bỏ vai trò lãnh đạo của Đảng, xóa bỏ chế độ xã hội chủ nghĩa, lái nước ta đi theo con đường tư bản chủ nghĩa và lệ thuộc vào chủ nghĩa đế quốc."], 3], ["Để góp phần làm thất bại chiến lược “Diễn biến hòa bình”, bạo loạn lật đổ của kẻ thù. Cần nắm vững một trong những mục tiêu gì?", ["Bảo vệ vững chắc Tổ quốc và chế độ xã hội chủ nghĩa.", "Giữ vững ổn định kinh tế trên cơ sở độc lập dân tộc và chủ nghĩa xã hội.", "Bảo vệ vững chắc độc lập chủ quyền, thống nhất, toàn vẹn lãnh thổ của tổ quốc.", "Bảo vệ vững chắc độc lập chủ quyền và định hướng xã hội chủ nghĩa của quốc gia."], 2], ["Một trong những nhiệm vụ cấp bách hàng đầu trong các nhiệm vụ quốc phòng – an ninh hiện nay là?", ["Ngăn chặn mọi âm mưu và thủ đoạn \"Diễn biến hòa bình\", bạo loạn lật đổ.", "Kiên quyết làm thất bại mọi âm mưu và thủ đoạn \"Diễn biến hòa bình\", bạo loạn lật đổ.", "Chủ động phát hiện âm mưu, thủ đoạn chống phá của các thế lực thù địch đối với nước ta, kịp thời tiến công ngay từ đầu.", "Chủ động phát hiện âm mưu, thủ đoạn và kịp thời tiến công ngay từ đầu."], 2], ["Nội dung chính của chiến lược \"Diễn biến hoà bình\" là gì?", ["Là quá trình tạo nên những điều kiện, thời cơ tiến hành bạo loạn lật đổ.", "Là kẻ thù sử dụng mọi thủ đoạn kinh tế, chính trị, tư tưởng, văn hoá, xã hội, đối ngoại, an ninh..., để phá hoại, làm suy yếu từ bên trong các nước xã hội chủ nghĩa.", "Là tạo thời cơ cho bạo loạn lật đổ từ bên trong đánh ra, ngoài đánh vào.", "Là các thủ đoạn kinh tế, chính trị, tư tưởng, văn hoá, xã hội, đối ngoại, an ninh."], 1], ["Chính phủ Mỹ tuyên bố bình thường hoá quan hệ Việt - Mỹ, ngày tháng năm nào?", ["Ngày 30.4.1976", "Ngày 30.4.1977", "Ngày 11.7.1995", "Ngày 11.7.1994"], 2], ["Kẻ thù thực hiện thủ đoạn “Diễn biến hòa bình” chống phá ta về tư tưởng – văn hóa, một trong những nội dung đó là gì?", ["Phá vỡ nền tảng tư tưởng của Đảng Cộng sản Việt Nam, ra sức truyền bá tư tưởng tư sản vào các tầng lớp nhân dân.", "Chia rẽ nội bộ, kích động gây rối loạn tổ chức.", "Cô lập Đảng, Nhà nước với quân đội và nhân dân.", "Chia rẽ nội bộ, ra sức truyền bá tư tưởng tư sản vào các tầng lớp nhân dân."], 0], ["Sinh viên cần làm gì để góp phần làm thất bại chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ của kẻ thù?", ["Bản thân luôn nâng cao cảnh giác, tự bảo vệ mình, bảo vệ nơi mình sinh sống.", "Nỗ lực học tập và rèn luyện để trở thành công dân tốt, cống hiến cho đất nước.", "Bản thân luôn tự bảo vệ mình, cảnh giác để phòng trong mọi mặt của cuộc sống.", "Bản thân luôn nâng cao cảnh giác, bảo vệ tổ chức mà mình đang tham gia sinh hoạt."], 1], ["Một trong những giải pháp phòng chống chiến lược “Diễn biến hòa bình” bạo loạn lật đổ ở Việt Nam hiện nay là:", ["Mỗi người dân là một pháo đài bất khả xâm phạm trước mọi âm mưu DBHB của địch.", "Nâng cao nhận thức về âm mưu, thủ đoạn của các thế lực thù địch, nắm chắc mọi diễn biến không để bị động và bất ngờ.", "Tăng cường xây dựng và củng cố trận địa chính trị tư tưởng, văn hoá giữ vững ổn định chính trị.", "Nâng cao nhận thức về âm mưu, thủ đoạn của các thế lực thù địch, không sa ngã vào các tệ nạn xã hội."], 1], ["Phương châm tiến hành của Đảng và Nhà nước ta trong chống chiến lược “Diễn biến hòa bình” bạo loạn lật đổ là gì ?", ["Kiên định con đường đi lên CNXH mà Đảng và Chủ tịch Hồ Chí Minh đã lựa chọn.", "Phát huy tiềm năng của các địa phương để xây dựng khu vực phòng thủ vững chắc, đảm bảo ngăn chặn sự xuất hiện và phát triển của “Diễn biến hòa bình” bạo loạn lật đổ.", "Chủ động, kiên quyết, khôn khéo xử lí tình huống và giải quyết hậu quả khi có bạo loạn xảy ra, giải quyết các vụ gây rối, không để phát triển thành bạo loạn", "Kiên quyết chống lại các biểu hiện mất cảnh giác, chủ quan trong việc chống DBHB ở các đơn vị cơ sở."], 2], ["Những nguyên tắc xử lý trong đấu tranh chống bạo loạn lật đổ là gì ?", ["Nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng, sử dụng lực lượng và phương thức đấu tranh phù hợp, không để lan rộng kéo dài.", "Kiên quyết, linh hoạt, đúng đối tượng, sử dụng lực lượng và phương thức đấu tranh phù hợp, không để kéo dài.", "Đánh nhanh gọn, đúng đối tượng, sử dụng linh hoạt lực lượng và phương thức đấu tranh phù hợp, không để lan rộng kéo dài.", "Kiên quyết, linh hoạt, đúng đối tượng, sử dụng phương thức đấu tranh phù hợp, không để lan rộng kéo dài."], 0], ["Phương châm xây dựng lực lượng dân quân tự vệ theo hướng:", ["Vững mạnh, rộng khắp, coi trọng chất lượng là chính.", "Vững mạnh, lực lượng dân quân tự vệ được xây dựng ở hầu hết các làng, bản", "Lực lượng dân quân tự vệ được xây dựng ở hầu hết các bản làng, coi trọng chất lượng là chính.", "Lực lượng dân quân tự vệ được xây dựng rộng khắp, coi trọng chất lượng là chính."], 0], ["Ngày truyền thống của lực lượng dân quân tự vệ:", ["28/3 hàng năm", "27/3 hàng năm", "29/3 hàng năm", "30/3 hàng năm"], 0], ["Nam công dân trong độ tuổi nào được tham gia lực lượng dân quân tự vệ:", ["Từ đủ 18 tuổi đến hết 25 tuổi", "Từ đủ 18 tuổi đến hết 27 tuổi", "Từ đủ 18 tuổi đến hết 35 tuổi", "Từ đủ 18 tuổi đến hết 45 tuổi"], 3], ["Nữ công dân trong độ tuổi nào được tham gia lực lượng dân quân tự vệ:", ["Từ đủ 18 tuổi đến hết 27 tuổi", "Từ đủ 18 tuổi đến hết 28 tuổi", "Từ đủ 18 tuổi đến hết 35 tuổi", "Từ đủ 18 tuổi đến hết 40 tuổi"], 3], ["Dân quân tự vệ được tổ chức thành mấy lực lượng:", ["3 lực lượng", "4 lực lượng", "2 lực lượng", "1 lực lượng"], 1], ["Dân quân tự vệ là lực lượng làm nòng cốt cùng toàn dân đánh giặc ở đâu khi có chiến tranh?", ["Ở địa phương", "Ở trung ương", "Ở biên giới", "Ở hải đảo"], 0], ["Lực lượng dự bị động viên được xây dựng bổ sung cho lực lượng nào?", ["Lực lượng thường trực của quân đội", "Lực lượng không thường trực", "Lực lượng DQTV", "Lực lượng VTND."], 0], ["Tự vệ là tên gọi của lực lượng vũ trang được tổ chức ở cơ quan nào?", ["Đơn vị hành chính sự nghiệp.", "Tổ chức kinh tế, tổ chức chính trị.", "Cơ quan nhà nước, đơn vị sự nghiệp, tổ chức kinh tế, tổ chức chính trị - xã hội.", "Xã, phường, thị trấn."], 2], ["Dân quân tự vệ là một thành phần của lực lượng nào?", ["Lực lượng cảnh sát nhân dân nước Cộng hòa xã hội chủ nghĩa Việt Nam", "Lực lượng vũ trang nhân dân nước Cộng hòa xã hội chủ nghĩa Việt Nam", "Lực lượng an ninh nhân dân nước Cộng hòa xã hội chủ nghĩa Việt Nam", "Lực lượng công an nhân dân nước Cộng hòa xã hội chủ nghĩa Việt Nam"], 1], ["Dân quân là tên gọi của lực lượng vũ trang được tổ chức ở:", ["Xã, phường, thị trấn", "Tổ chức kinh tế, tổ chức chính trị.", "Cơ quan nhà nước", "Đơn vị hành chính sự nghiệp"], 0], ["Hằng năm, lực lượng dân quân tự vệ được huấn luyện theo nội dung, chương trình do ai quy định?", ["Bộ quốc phòng", "Bộ công an", "Bộ quốc phòng - bộ công an", "Ban chỉ huy quân sự"], 0], ["Chủ tịch Hồ Chí Minh đã nói: “Dân quân tự vệ và du kích là lực lượng của toàn dân tộc, là lực lượng vô địch, là ……….”", ["“Bức tường sắt của Tổ quốc”.", "“Lực lượng chiến lược''", "“Lực lượng nòng cốt”.", "“Thành đồng của Tổ quốc”."], 0], ["Về tổ chức: Dân quân tự vệ được tổ chức thành:", ["Lực lượng nòng cốt và lực lượng rộng rãi", "Lực lượng du kích và lực lượng đặc biệt.", "Lực lượng sản xuất và lực lượng công tác", "Lực lượng thường trực và lực lượng không thường trực"], 0], ["Lãnh hải là vùng biển có chiều rộng bao nhiêu hải lí?", ["188 hải lý", "200 hải lý", "24 hải lý", "12 hải lý"], 3], ["Vùng nội thủy nằm ở phía nào của đường cơ sở?", ["Nằm ở phía ngoài", "Nằm ở phía trên", "Nằm ở phía dưới", "Nằm ở phía trong"], 3], ["Lãnh thổ quốc gia là phạm vi không gian được giới hạn bởi:", ["Chủ quyền quốc gia", "Tọa độ trên bản đồ", "Mốc giới quốc gia", "Biên giới quốc gia"], 3], ["Đường cơ sở là đường:", ["Đường thẳng nối liền các điểm.", "Đường gãy khúc nối liền các điểm.", "Đường cong nối liền các điểm.", "Đường elip nối liền các điểm."], 1], ["Lãnh thổ quốc gia Việt Nam bao gồm:", ["Vùng đất, vùng trời, vùng biển và vùng lãnh thổ quốc gia đặc biệt.", "Vùng đất quốc gia, vùng lãnh hải, vùng biển.", "Vùng trời, vùng nội thủy, vùng quốc gia đặc biệt.", "Vùng nước quốc gia, vùng đất và vùng trời quốc gia."], 0], ["Chủ quyền quốc gia là quyền làm chủ một cách độc lập, toàn vẹn về mọi mặt:", ["Hành pháp, hiến pháp và tư pháp", "Lập pháp, hành pháp và tư pháp", "Tư pháp, hành pháp", "Lập pháp, hành pháp."], 1], ["Biên giới quốc gia Việt Nam bao gồm?", ["Biên giới quốc gia trên đất liền và trên biển và trong lòng đất.", "Biên giới quốc gia trên biển, trên không và trong lòng đất.", "Biên giới quốc gia trên đất liền, trên không và trong lòng đất.", "Biên giới quốc gia trên đất liền, trên biển, trên không và trong lòng đất."], 3], ["Quốc gia là thực thể pháp lý bao gồm các yếu tố cấu thành:", ["Lập pháp, hành pháp và tư pháp.", "Lãnh thổ, văn hóa và quyền lực cộng đồng.", "Lãnh thổ, dân cư và quyền lực cộng đồng.", "Lãnh thổ và dân cư"], 2], ["Vùng trời quốc gia là gì?", ["Là mặt phẳng thẳng đứng biên giới trên đất liền", "Là mặt phẳng đường biên giới quốc gia", "Là mặt phẳng thẳng đứng biên giới trên biển", "Là khoảng không gian phía trên lãnh thổ quốc gia."], 3], ["Việt Nam có ba mặt giáp biển là:", ["Đông, Nam, Tây Nam", "Tây Nam, Nam, Bắc", "Đông Bắc, Nam, Tây Nam", "Đông, Bắc, Tây Nam"], 0], ["Lãnh thổ Việt Nam là một chỉnh thể thống nhất, bất khả xâm phạm, với diện tích đất liền là:", ["331.689 km²", "330.689 km²", "332.689 km²", "333.689 km²"], 0], ["Lãnh thổ Việt Nam là một chỉnh thể thống nhất, bất khả xâm phạm, với đường biên giới trên đất liền là:", ["4.550 km", "4.555 km", "4.560 km", "4.565 km"], 0], ["Phía bắc Việt Nam giáp ranh với nước nào và mấy tỉnh?", ["Trung Quốc, giáp 5 tỉnh", "Lào cai, giáp 6 tỉnh", "Lào Cai, giáp 5 tỉnh", "Trung Quốc, giáp 6 tỉnh"], 3], ["Việt Nam có mấy hướng trông ra biển:", ["4", "3", "2", "5"], 1], ["Lực lượng chuyên trách nào làm nòng cốt bảo vệ biên giới quốc gia?", ["Lực lượng dự bị động viên", "Lực lượng dân quân tự vệ", "Bộ đội biên phòng", "Công an nhân dân"], 2], ["Vùng đất lãnh thổ Việt Nam bao gồm từ:", ["Đỉnh Lũng Cú, Hà Giang đến mũi Cà Mau.", "Từ Móng Cái đến Hà Tiên.", "Từ Hà Giang đến Hà Tiên.", "Từ Móng Cái đến mũi Cà Mau."], 0], ["Khái niệm tôn giáo được hiểu như thế nào?", ["Là một hình thái ý thức xã hội, phản ánh hiện thực khách quan, theo quan niệm hoang đường, ảo tưởng phù hợp với tâm lý, hành vi của con người.", "Là một hình thái ý thức xã hội, phản ánh hiện thực khách quan theo quan niệm hoang đường, ảo tưởng.", "Là niềm tin vào các lực lượng siêu nhiên, vô hình, mang tính thiêng liêng, được chấp nhận một cách trực giác và tác động qua lại một cách hư ảo.", "Tôn giáo là niềm tin vào các lực lượng siêu nhiên, vô hình, mang tính thiêng liêng, nhằm lý giải những vấn đề trên trần thế cũng như ở thế giới bên kia."], 0], ["Theo khái niệm thứ nhất thì dân tộc là:", ["Các thành viên cùng dân tộc sử dụng một ngôn ngữ chung", "Đặc điểm tương đối bền vững về ngôn ngữ.", "Dân tộc có chung một ý thức tự giác dân tộc.", "Có chung những đặc điểm sinh hoạt văn hoá vật chất, văn hoá tinh thần."], 0], ["Theo khái niệm thứ hai thì dân tộc là:", ["Dân tộc được hiểu theo nghĩa cộng đồng quốc gia dân tộc.", "Cùng chung một nền văn hoá, tâm lý.", "Dân tộc có chung một ý thức tự giác dân tộc.", "Khẳng định sự tồn tại và phát triển của dân tộc mình."], 0], ["Quan hệ dân tộc, sắc tộc hiện nay trên thế giới vẫn diễn ra phức tạp ở phạm vi.", ["Quốc gia, khu vực và quốc tế", "Châu Á và Châu Âu", "Các nước xã hội chủ nghĩa", "Châu Phi và châu Mỹ Latinh"], 0], ["Giải quyết vấn đề dân tộc cần tuân theo Cương lĩnh dân tộc của V.I.Lênin. Đó là:", ["Các dân tộc hoàn toàn bình đẳng.", "Các dân tộc hoàn toàn bình quyền.", "Các dân tộc hoàn toàn công bằng.", "Các dân tộc hoàn toàn dân chủ."], 0], ["Việt Nam là một quốc gia dân tộc thống nhất gồm 54 dân tộc cùng sinh sống. Đâu là đặc điểm nổi bật trong quan hệ giữa các dân tộc ở Việt Nam.", ["Các dân tộc ở Việt Nam có truyền thống đoàn kết gắn bó xây dựng quốc gia dân tộc thống nhất.", "Các dân tộc thiểu số ở Việt Nam cư trú phân tán và xen kẽ trên địa bàn rộng lớn, chủ yếu là miền núi, biên giới, hải đảo.", "Các dân tộc ở nước ta có quy mô dân số và trình độ phát triển không đều.", "Các dân tộc ở Việt Nam đều có sắc thái văn hoá riêng, góp phần làm nên sự đa dạng, phong phú, thống nhất của văn hoá Việt Nam."], 0], ["Theo số liệu tổng điều tra dân số năm 2019, dân tộc Kinh chiếm bao nhiêu % dân số cả nước?", ["85.3%", "85.5%", "85.6%", "85.4%"], 0], ["Theo số liệu tổng điều tra dân số năm 2019 thì dân tộc nào dưới đây có dân số dưới 1000 người:", ["Dân tộc Ơ Đu.", "Dân tộc Tày.", "Dân tộc Thái.", "Dân tộc Mông."], 0], ["Vấn đề cơ bản về tôn giáo gồm mấy nội dung:", ["Có 4 nội dung.", "Có 2 nội dung.", "Có 3 nội dung.", "Có 5 nội dung."], 0], ["Tôn giáo có những tính chất gì ?", ["Tính lịch sử, tính quần chúng và tính chính trị", "Tính kế thừa, tính phát triển, tính hoàn thiện", "Tính chọn lọc, tính bổ sung, tính phát triển", "Tính kế thừa, tính xây dựng, tính phục vụ"], 0], ["Theo Từ điển Bách khoa Tôn giáo thế giới năm 2001 có bao nhiêu tôn giáo lớn:", ["Có 4 tôn giáo lớn.", "Có 2 tôn giáo lớn.", "Có 3 tôn giáo lớn.", "Có 5 tôn giáo lớn."], 0], ["Nước Việt Nam hiện nay có bao nhiêu tôn giáo lớn?", ["6 tôn giáo", "7 tôn giáo", "8 tôn giáo", "9 tôn giáo"], 0], ["Nội dung cốt lõi của công tác tôn giáo là:", ["Công tác vận động quần chúng sống “tốt đời, đẹp đạo”.", "Cảnh giác trước các hành vi của các đối tượng “buôn thần bán thánh”.", "Đấu tranh ngăn chặn các hoạt động mê tín dị đoan.", "Vận động quần chúng tham gia phong trào “ toàn dân đoàn kết xây dựng đời sống văn hóa ở khu dân cư”."], 0], ["Một trong những giải pháp đấu tranh, phòng chống sự lợi dụng dân tộc, tôn giáo chống phá cách mạng Việt Nam.", ["Ra sức tuyên truyền, quán triệt quan điểm, chính sách dân tộc, tôn giáo của Đảng, Nhà nước.", "Tuyên truyền giáo dục phải mang tính toàn diện, tổng hợp.", "Thường xuyên tuyên truyền, giáo dục để đồng bào hiểu rõ âm mưu thủ đoạn chia rẽ dân tộc, tôn giáo.", "Vận động đồng bào các dân tộc, tôn giáo thực hiện đầy đủ nghĩa vụ công dân"], 0], ["Các thế lực thù địch trực tiếp phá hoại khối đại đoàn kết toàn dân tộc, chia rẽ dân tộc đa số với dân tộc thiểu số và giữa các dân tộc thiểu số với nhau nhằm:", ["Làm suy yếu khối đại đoàn kết dân tộc.", "Xóa vai trò lãnh đạo của Đảng với toàn xã hội.", "Chuyển hóa chế độ xã hội chủ nghĩa ở Việt Nam.", "Xuyên tạc chủ nghĩa Mác – Lê-nin, tư tưởng Hồ Chí Minh"], 0], ["Để phòng ngừa hậu quả tội phạm ở trường lớp, sinh viên cần:", ["Không ngừng học tập nâng cao kiến thức, ý thức pháp luật và nội dung cơ bản nhất về phòng ngừa tội phạm. Tuyên truyền phổ biến pháp luật cho mọi người.", "Nhận thức rõ trách nhiệm, không ngừng học tập và nâng cao tri thức, hiểu biết pháp luật.", "Tuyên truyền phổ biến pháp luật cho mọi người. Có trách nhiệm phát hiện các tệ nạn xã hội để cùng nhà trường phòng chống có hiệu quả.", "Không ngừng học tập, có trách nhiệm tự bảo vệ mình, không tham gia các hoạt động tệ nạn xã hội và tội phạm."], 0], ["Hậu quả và tác hại của tệ nạn cờ bạc đối với xã hội, với cộng đồng là:", ["Gây hậu quả lớn về kinh tế, văn hóa – xã hội và môi trường", "Gây mất an ninh chính trị, trật tự an toàn xã hội ở cộng đồng dân cư và ở địa phương.", "Gây tổn thất về kinh tế, hạnh phúc gia đình và lây lan trong xã hội.", "Gây tác hại lớn cho đời sống xã hội và khó khăn cho công tác giữ gìn trật tự an toàn xã hội."], 2], ["Phòng chống tội phạm phải:", ["Có hệ thống và có sự phối hợp chặt chẽ giữa các cơ quan Nhà nước, tổ chức xã hội và các công dân.", "Xây dựng chiến lược phòng ngừa phù hợp và có sự phối kết hợp chặt chẽ giữa các cơ quan Nhà nước, tổ chức xã hội và các công dân.", "Xác định chính xác những nguyên nhân, điều kiện của tội phạm tiến tới loại trừ tội phạm ra khỏi đời sống xã hội.", "Mang tính đồng bộ, hệ thống và có sự phối kết hợp chặt chẽ giữa các cơ quan Nhà nước, tổ chức xã hội và các công dân."], 3], ["Nhà nước, chính quyền các cấp phải làm gì để duy trì và đẩy mạnh công tác phòng chống tội phạm?", ["Quản lý, điều hành, phối hợp, đảm bảo các điều kiện cần thiết nhằm duy trì và đẩy mạnh công tác phòng chống tội phạm.", "Quản lý, tổ chức, điều hành, đảm bảo các điều kiện cần thiết nhằm duy trì và đẩy mạnh công tác phòng chống tội phạm.", "Thường xuyên kiểm tra, đảm bảo các điều kiện cần thiết nhằm duy trì và đẩy mạnh công tác phòng chống tội phạm.", "Thường xuyên kiểm tra, tạo điều kiện về vật chất và tinh thần nhằm duy trì và đẩy mạnh công tác phòng chống tội phạm."], 3], ["Ở Việt Nam hiện nay có mấy loại tệ nạn xã hội phổ biến?", ["5 loại", "3 loại", "2 loại", "4 loại"], 3], ["Để phòng ngừa có hiệu quả tội phạm đòi hỏi các cơ quan chức năng phải:", ["Xây dựng chiến lược phòng ngừa phù hợp, tiến tới loại trừ tội phạm ra khỏi đời sống xã hội.", "Xác định chính xác những nguyên nhân, điều kiện của tội phạm xây dựng chiến lược phòng ngừa phù hợp.", "Xác định chính xác những nguyên nhân, điều kiện của tội phạm tiến tới loại trừ tội phạm ra khỏi đời sống xã hội.", "Xây dựng chiến lược phòng ngừa phù hợp để loại trừ tội phạm ra khỏi đời sống xã hội"], 1], ["Mục đích của công tác phòng ngừa tội phạm là:", ["Khắc phục các nguyên nhân, điều kiện của tình trạng phạm tội nhằm ngăn chặn, hạn chế, làm giảm từng bước tiến tới loại trừ tội phạm này ra khỏi đời sống xã hội.", "Khắc phục, thủ tiêu các nguyên nhân, điều kiện của tình trạng phạm tội nhằm ngăn chặn, hạn chế, làm giảm từng bước tiến tới loại trừ tội phạm này ra khỏi đời sống xã hội.", "Loại trừ tội phạm ra khỏi đời sống xã hội", "Giảm từng bước tiến tới loại trừ tội phạm ra khỏi đời sống xã hội"], 1], ["Tệ nạn xã hội là:", ["Một hiện tượng xã hội tiêu cực, có tính phổ biến, biểu hiện bằng những hành vi sai lệch chuẩn mực xã hội.", "Những hành vi sai lệch chuẩn mực xã hội, vi phạm đạo đức và gây hậu quả nghiêm trọng trong đời sống cộng đồng.", "Một hiện tượng xã hội tiêu cực, có tính phổ biến, biểu hiện bằng những hành vi sai lệch chuẩn mực xã hội, vi phạm đạo đức và gây hậu quả nghiêm trọng trong đời sống cộng đồng.", "Những hành vi sai lệch chuẩn mực xã hội gây hậu quả nghiêm trọng trong đời sống cộng đồng."], 2], ["Tệ nạn xã hội thường có quan hệ chặt chẽ với", ["Các hiện tượng tiêu cực xã hội khác", "Tội phạm hình sự, các hiện tượng tiêu cực xã hội khác và có sự chuyển hoá lẫn nhau.", "Tội phạm hình sự và các hiện tượng xã hội tiêu cực khác", "Tội phạm hình sự"], 1], ["Công tác phòng chống tệ nạn xã hội là:", ["Quá trình Nhà nước kết hợp cùng các ngành, các cấp nghiêm túc thực hiện các biện pháp nhằm phát hiện, ngăn chặn, loại trừ các tệ nạn xã hội.", "Quá trình Nhà nước kết hợp cùng các ngành, các cấp tiến hành đồng bộ các biện pháp nhằm phát hiện, ngăn chặn, loại trừ các tệ nạn xã hội.", "Quá trình Nhà nước cùng các ngành, các cấp các đoàn thể tổ chức xã hội và mọi công dân (trong đó lực lượng công an là nòng cốt) nghiêm túc thực hiện các biện pháp nhằm phát hiện, ngăn chặn, loại trừ các tệ nạn xã hội.", "Quá trình Nhà nước cùng các ngành, các cấp các đoàn thể tổ chức xã hội và mọi công dân (trong đó lực lượng công an là nòng cốt) tiến hành đồng bộ các biện pháp nhằm phát hiện, ngăn chặn, loại trừ các tệ nạn xã hội."], 3], ["Đặc điểm của tệ nạn xã hội là:", ["Tồn tại và phát triển dưới nhiều hình thức và rất khó phát hiện", "Đối tượng tham gia rất manh động; tồn tại và phát triển dưới nhiều hình thức và rất khó phát hiện", "Đối tượng tham gia rất đa dạng và phức tạp về thành phần.", "Tồn tại và phát triển dưới nhiều hình thức; đối tượng tham gia rất đa dạng và phức tạp về thành phần."], 3], ["Để phòng chống tệ nạn xã hội, sinh viên cần làm gì?", ["Nhận thức rõ hậu quả của tệ nạn xã hội, tuyệt đối không tham gia các tệ nạn xã hội dưới bất kỳ hình thức nào", "Nhận thức rõ trách nhiệm, không ngừng học tập và nâng cao tri thức, hiểu biết pháp luật.", "Có trách nhiệm phát hiện các tệ nạn xã hội để cùng nhà trường phòng chống có hiệu quả.", "Nhận thức rõ hậu quả của tệ nạn xã hội, con đường dẫn đến tội phạm; không tham gia các tệ nạn xã hội dưới bất kì hình thức nào"], 3], ["Đường lối quan điểm của Đảng, chính sách, pháp luật của nhà nước Việt Nam về bảo vệ an ninh chính trị, kinh tế, văn hóa, tư tưởng gồm mấy nội dung chính.", ["Có 3 nội dung.", "Có 2 nội dung", "Có 4 nội dung", "Có 5 nội dung"], 0], ["Quan điểm và tư tưởng chỉ đạo của Đảng về bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng gồm mấy nội dung chính.", ["Có 2 nội dung.", "Có 3 nội dung", "Có 4 nội dung", "Có 5 nội dung"], 0], ["Chủ tịch Hồ Chí Minh nói: “Các vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước” câu nói này Bác nói với ai.", ["Các chú bộ đội.", "Các chú dân công.", "Các chú dân quân.", "Các chú hải quân."], 0], ["Chủ tịch Hồ Chí Minh nói: “Các vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước” câu nói này Bác nói ở đâu.", ["Đền Hùng Phú Thọ", "Đền Hùng TP. Hồ Chí Minh.", "Đền Hùng Hà Nội.", "Đền Hùng Củ Chi."], 0], ["Đảng ta đã phát huy truyền thống anh hùng của dân tộc, đưa cách mạng tháng Tám Việt Nam giành thắng lợi vào ngày tháng năm nào.", ["19/08/1945.", "19/08/1954.", "19/08/1975.", "19/08/1930."], 0], ["Nhiệm vụ bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng gồm mấy nội dung chính.", ["Có 4 nội dung.", "Có 3 nội dung.", "Có 6 nội dung.", "Có 5 nội dung."], 0], ["Những giải pháp cơ bản bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng gồm mấy nội dung chính", ["Có 5 nội dung.", "Có 3 nội dung", "Có 4 nội dung", "Có 6 nội dung"], 0], ["Nước ta, qua hơn 30 năm đổi mới tính từ Đại hội Đảng Cộng sản Việt Nam lần thứ mấy.", ["Đại hội Đảng Cộng sản Việt Nam lần thứ VI", "Đại hội Đảng Cộng sản Việt Nam lần thứ IV", "Đại hội Đảng Cộng sản Việt Nam lần thứ VII", "Đại hội Đảng Cộng sản Việt Nam lần thứ VIII"], 0], ["Nước ta đã gia nhập Tổ chức Thương mại thế giới (WTO) vào năm nào?", ["Ngày 7/11/2006", "Ngày 7/11/2005.", "Ngày 7/11/2008.", "Ngày 7/11/2007."], 0], ["Nước ta đã gia nhập khối ASEAN vào năm nào?", ["Ngày 28/7/1995", "Ngày 28/7/1991.", "Ngày 28/7/1992", "Ngày 28/7/1996."], 0], ["Việt Nam là thành viên chính thức của Liên Hợp Quốc vào năm nào?", ["Ngày 20/9/1977", "Ngày 20/9/1975", "Ngày 20/9/1976", "Ngày 20/9/1978"], 0], ["Bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng là nhiệm vụ chiến lược:", ["Vừa thường xuyên lâu dài, vừa khẩn trương cấp bách trong cục diện thế giới và nước ta ngày nay.", "Vừa thường xuyên lâu dài trong cục diện thế giới và nước ta ngày nay.", "Vừa khẩn trương trong cục diện thế giới và nước ta ngày nay.", "Vừa khẩn trương cấp bách trong cục diện thế giới và nước ta ngày nay."], 0], ["Một trong những nhiệm vụ bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng là.", ["Tiếp tục đổi mới và nâng cao chất lượng công tác giáo dục, bồi dưỡng kiến thức về bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng", "Tiếp tục đổi mới và nâng cao chất lượng công tác giáo dục.", "Tiếp tục bồi dưỡng kiến thức về bảo vệ an ninh chính trị.", "Tiếp tục bồi dưỡng kiến thức về bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng."], 0], ["Một trong những nhiệm vụ bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng là.", ["Xây dựng Quân đội nhân dân và Công an nhân dân cách mạng, chính quy, tinh nhuệ, từng bước hiện đại", "Xây dựng Quân đội nhân dân và Công an nhân dân cách mạng, chính quy.", "Xây dựng Quân đội nhân dân và Công an nhân dân cách mạng, tinh nhuệ.", "Xây dựng Quân đội nhân dân và Công an nhân dân cách mạng, chính quy từng bước hiện đại"], 0], ["Một trong những giải pháp cơ bản bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng là:", ["Cần thống nhất nhận thức trong toàn Đảng, toàn quân, toàn dân về công tác bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng", "Cần thống nhất nhận thức trong toàn Đảng, toàn dân về công tác bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng.", "Cần thống nhất nhận thức trong toàn Đảng, toàn quân về công tác bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng.", "Cần thống nhất nhận thức trong toàn quân, toàn dân về công tác bảo vệ an ninh chính trị, kinh tế, văn hóa tư tưởng."], 0], ["Chiến tranh nhân dân Việt Nam là gì?", ["Là quá trình sử dụng tiềm lực của đất nước nhằm đánh bại ý đồ xâm lược, lật đổ của kẻ thù.", "Là quá trình huy động sức mạnh tổng hợp của đất nước nhằm đánh bại mọi kẻ thù.", "Là quá trình sử dụng sức mạnh của toàn dân tộc nhằm đánh bại mọi kẻ thù.", "Là quá trình kêu gọi toàn dân tộc nhằm đánh bại mọi kẻ thù."], 0], ["Đối tượng tác chiến của chiến tranh nhân dân?", ["Chủ nghĩa đế quốc và các thế lực phản động", "Chủ nghĩa đế quốc", "Chủ nghĩa tư bản", "Mọi kẻ thù xâm lược nước ta"], 0], ["Chiến tranh nhân dân bảo vệ Tổ quốc của nhân dân ta có mấy tính chất chính?", ["Có 3 tính chất", "Có 4 tính chất", "Có 5 tính chất", "Có 6 tính chất"], 0], ["Chiến tranh nhân dân bảo vệ Tổ quốc của nhân dân ta có mấy đặc điểm chính?", ["Có 4 đặc điểm", "Có 5 đặc điểm", "Có 6 đặc điểm", "Có 7 đặc điểm"], 0], ["Lực lượng nào là nòng cốt trong cuộc chiến tranh nhân dân?", ["Lực lượng vũ trang gồm ba thứ quân.", "Bộ đội chủ lực", "Bộ đội địa phương", "Bộ đội biên phòng"], 0], ["Có mấy quan điểm chính của Đảng ta về chiến tranh nhân dân?", ["Có 6 quan điểm", "Có 4 quan điểm", "Có 5 quan điểm", "Có 7 quan điểm"], 0], ["Tiến hành chiến tranh toàn diện phải kết hợp các yếu tố nào?", ["Quân sự, chính trị, ngoại giao, kinh tế, văn hóa, tư tưởng", "Quân sự, chính trị, kinh tế", "Quân sự, kinh tế, văn hoá tư tưởng", "Quân sự, chính trị, ngoại giao"], 0], ["Có mấy nội dung trong kết hợp sức mạnh dân tộc với sức mạnh thời đại?", ["Có 2 nội dung", "Có 3 nội dung", "Có 4 nội dung", "Có 5 nội dung"], 0], ["Tiến hành chiến tranh nhân dân với tinh thần tự lực tự cường có cần sự ủng hộ của bạn bè quốc tế không?", ["Cần sự giúp đỡ của bạn bè và nhân dân yêu chuộng hòa bình thế giới", "Phát huy nội lực của đất nước không cần giúp đỡ", "Chỉ cần một số nước XHCN giúp đỡ", "Có cũng được không có cũng được"], 0], ["Để tiến hành chiến tranh toàn diện, Đảng ta phải làm gì?", ["Đảng phải đề ra đường lối, chiến lược, sách lược đúng đắn", "Đảng phải huấn luyện, đào tạo lực lượng vũ trang", "Tuyên truyền vận động nhân dân", "Tổ chức xây dựng lực lượng ở các địa phương"], 0], ["Cơ quan nào lãnh đạo cuộc chiến tranh nhân dân?", ["Đảng Cộng sản Việt Nam", "Bộ Quốc phòng", "Bộ công an", "Nhà nước"], 0], ["Vì sao phải chuẩn bị trên cả nước cũng như từng khu vực để bảo đảm đánh địch lâu dài?", ["Vì kẻ thù là nước lớn, có quân số đông, vũ khí mạnh", "Vì lực lượng của ta phân tán", "Vì chúng ta đánh lâu dài để làm suy yếu chúng", "Vì lực lượng của chúng ta chưa đáp ứng yêu cầu"], 0], ["Mục đích của chiến tranh nhân dân Việt Nam là gì?", ["Bảo vệ vững chắc độc lập, chủ quyền thống nhất, toàn vẹn lãnh thổ.", "Huy động mọi tiềm lực của đất nước, đánh bại mọi kẻ thù.", "Bảo vệ sự nghiệp đổi mới, công nghiệp hoá, hiện đại hoá.", "Giữ vững ổn định chính trị, môi trường hoà bình, phát triển đất nước."], 0], ["Âm mưu, thủ đoạn chủ yếu của kẻ thù khi xâm lược nước ta?", ["Đánh nhanh, thắng nhanh kết hợp tiến công từ bên ngoài và bạo loạn lật đổ từ bên trong", "Bao vây cấm vận, dùng hoả lực đánh bất ngờ.", "Dùng vũ khí công nghệ cao là chủ yếu.", "Vận động, lôi kéo, mua chuộc, dụ dỗ, ép buộc."], 0], ["Biện pháp thực hiện chiến tranh nhân dân, toàn dân đánh giặc?", ["Tăng cường giáo dục quốc phòng cho mọi tầng lớp trong nhân dân", "Giáo dục chính trị, huấn luyện quân sự cho lực lượng vũ trang", "Giáo dục quốc phòng cho HSSV, xây dựng lực lượng vũ trang vững mạnh", "Chăm lo đời sống vật chất cho nhân dân, nghiên cứu phát triển nghệ thuật quân sự."], 0], ["Thế trận chiến tranh nhân dân là gì?", ["Là sự tổ chức, bố trí lực lượng để tiến hành chiến tranh", "Là thế trận chiến tranh bố trí rộng trên cả nước", "Là sự tổ chức, bố trí lực lượng trên cả nước", "Là sự chuẩn bị lực lượng trên cả nước"], 0], ["Tổ chức lực lượng chiến tranh nhân dân như thế nào?", ["Toàn dân đánh giặc, đánh giặc toàn diện, lấy lực lượng vũ trang làm nòng cốt", "Lực lượng vũ trang 3 thứ quân", "Các lực lượng quân đội, công an, dân quân tự vệ", "Hướng dẫn cho toàn dân tham gia đánh giặc"], 0], ["Ba thứ quân của lực lượng vũ trang nhân dân Việt Nam là lực lượng nào?", ["Bộ đội chủ lực, Bộ đội địa phương, Dân quân tự vệ.", "Bộ đội, Công an, An ninh nhân dân", "Bộ đội chủ lực, Bộ đội biên phòng, Công an.", "Bộ đội chủ lực, Bộ đội biên phòng, Dân quân tự vệ."], 0], ["Vai trò của Đảng cộng sản Việt Nam trong chiến tranh nhân dân", ["Lãnh đạo đề ra chủ trương, đường lối, chính sách cho chiến tranh", "Lãnh đạo, tổ chức, chỉ huy chiến tranh", "Vừa lãnh đạo vừa tổ chức chỉ huy chiến tranh", "Quản lý, huấn luyện mọi lực lượng tham gia chiến tranh"], 0], ["Điểm yếu cơ bản của kẻ thù trong chiến tranh nhân dân là gì?", ["Là cuộc chiến tranh phi nghĩa, bị nhân loại phản đối.", "Không biết được đặc điểm, địa hình, thời tiết của ta", "Không phát huy được hiệu quả của vũ khí trang bị", "Kinh tế hạn chế, không được sự giúp đỡ đồng minh"], 0], ["Tiến hành cuộc chiến tranh xâm lược kẻ thù có điểm mạnh gì?", ["Có ưu thế tuyệt đối về quân sự, kinh tế, khoa học quân sự", "Được sự giúp sức của nhiều nước đồng minh", "Được huấn luyện cơ bản, trang bị vũ khí hiện đại", "Có nhiều kinh nghiệm về chiến tranh xâm lược."], 0], ["Quan điểm nào mang tính chủ đạo xuyên suốt trong quá trình chiến tranh nhân dân?", ["Toàn dân đánh giặc lấy lực lượng vũ trang làm nòng cốt", "Kết hợp chặt chẽ giữa đấu tranh quân sự với chính trị, ngoại giao", "Chuẩn bị mọi mặt để đánh địch lâu dài", "Kết hợp vừa kháng chiến, vừa kiến quốc"], 0], ["Cơ sở nào để nhận biết tính chất của cuộc chiến tranh?", ["Mục đích của cuộc chiến tranh.", "Hình thức tiến hành chiến tranh.", "Tiềm lực vũ khí được trang bị cho chiến tranh.", "Trình độ hiện đại của các loại trang bị, vũ khí."], 0], ["Để huy động nguồn lực cho chiến tranh nhân dân bảo vệ Tổ quốc cần phải làm gì?", ["Giáo dục lòng yêu nước cho mọi tầng lớp nhân dân.", "Tăng cường huấn luyện quân sự, phổ biến pháp luật cho lực lượng vũ trang.", "Huy động mọi nguồn lực của nền kinh tế thị trường.", "Bắt buộc những thanh niên phải có trách nhiệm với tổ quốc"], 0], ["Tại sao phải chuẩn bị mọi mặt trên cả nước và từng khu vực, đủ sức đánh được lâu dài?", ["Kẻ thù có tiềm lực kinh tế, quân sự mạnh hơn ta nhiều lần.", "Vì ta còn yếu nên phải chuẩn bị", "Kẻ thù có quân đông, trang bị vũ khí kỹ thuật cao.", "Kẻ thù có sức mạnh quân sự, ưu thế áp đảo."], 0], ["Vì sao phải kết hợp kháng chiến với xây dựng, vừa kháng chiến vừa xây dựng?", ["Để duy trì được sức mạnh, đánh thắng kẻ thù", "Để tạo ra vật chất, kỹ thuật cho chiến tranh", "Bảo đảm trang bị đầy đủ cho lực lượng vũ trang", "Quy mô chiến tranh, tiêu hao vật chất, kỹ thuật ngày càng lớn"], 0], ["Tại sao phải thực hiện toàn dân đánh giặc, lực lượng vũ trang làm nòng cốt?", ["Đây là điều kiện để phát huy sức mạnh tổng hợp", "Đây là cuộc chiến tranh để bảo vệ nhân dân", "Đây là cuộc chiến tranh của dân do dân, vì dân", "Đây là cuộc chiến tranh cần đánh nhanh thắng nhanh"], 0], ["Thế trận chiến tranh nhân dân được tổ chức như thế nào?", ["Trong thời bình và thời chiến", "Trong thời bình", "Trong thời chiến", "Trong tình hình đất nước lâm nguy"], 0], ["Cuộc chiến tranh nhân dân bảo vệ Tổ quốc do ai lãnh đạo, tổ chức?", ["Đảng, Nhà nước.", "Chủ tịch Hồ Chí Minh", "Quân đội nhân dân Việt Nam", "Đảng Cộng sản Việt Nam"], 0], ["Tại sao khi tiến hành chiến tranh nhân dân phải kết hợp đấu tranh quân sự và đảm bảo an ninh chính trị, trật tự an toàn xã hội?", ["Vì kẻ thù kết hợp tiến công từ ngoài vào với bạo loạn lật đổ từ bên trong.", "Vì kẻ thù mạnh hơn ta nhiều lần", "Vì kẻ thù lợi dụng dân tộc, tôn giáo", "Vì kẻ thù lợi dụng phản động từ trong đánh ra."], 0], ["Lực lượng vũ trang nhân dân là?", ["Các tổ chức vũ trang và bán vũ trang của nhân dân Việt Nam do Đảng Cộng sản Việt Nam lãnh đạo…", "Các tổ chức vũ trang của nhân dân Việt Nam do Đảng Cộng sản Việt Nam lãnh đạo, Nhà nước Cộng hoà xã hội chủ nghĩa Việt Nam quản lí", "Lực lượng quân đội nhân dân do Đảng Cộng sản Việt Nam lãnh đạo, Nhà nước Cộng hoà xã hội chủ nghĩa Việt Nam quản lí", "Lực lượng công an nhân dân do Đảng Cộng sản Việt Nam lãnh đạo, Nhà nước Cộng hoà xã hội chủ nghĩa Việt Nam quản lí"], 0], ["Đảng lãnh đạo lực lượng vũ trang nhân dân như thế nào?", ["Đảng lãnh đạo trên mọi hoạt động của lực lượng vũ trang nhân dân trên tất cả các lĩnh vực chính trị, tư tưởng, tổ chức... cả trong xây dựng và chiến đấu.", "Đảng lãnh đạo lực lượng vũ trang nhân dân trên tất cả các lĩnh vực chính trị, tư tưởng, tổ chức... cả trong xây dựng và chiến đấu.", "Đảng lãnh đạo trên mọi hoạt động của lực lượng vũ trang nhân dân... cả trong xây dựng và chiến đấu.", "Đảng lãnh đạo lực lượng vũ trang nhân dân trên tất cả các lĩnh vực chính trị, tư tưởng, tổ chức..."], 0], ["Có mấy đặc điểm chính liên quan đến xây dựng lực lượng vũ trang nhân dân?", ["Có 4 đặc điểm", "Có 5 đặc điểm", "Có 6 đặc điểm", "Có 7 đặc điểm"], 0], ["Thực trạng lực lượng vũ trang nhân dân hiện nay còn tồn tại mấy vấn đề chính?", ["Có 5 vấn đề", "Có 6 vấn đề", "Có 7 vấn đề", "Có 4 vấn đề"], 0], ["Có mấy quan điểm, nguyên tắc trong xây dựng lực lượng vũ trang nhân dân?", ["Có 4 quan điểm, nguyên tắc", "Có 5 quan điểm, nguyên tắc", "Có 6 quan điểm, nguyên tắc", "Có 3 quan điểm, nguyên tắc"], 0], ["Phương hướng xây dựng lực lượng vũ trang nhân dân trong giai đoạn mới?", ["Xây dựng quân đội, công an nhân dân theo hướng cách mạng chính quy, tinh nhuệ, từng bước hiện đại", "Xây dựng quân đội, công an nhân dân theo hướng chính quy, tinh nhuệ, từng bước hiện đại trong giai đoạn mới", "Xây dựng lực lượng công an nhân dân theo hướng cách mạng, chính quy, tinh nhuệ, từng bước hiện đại trong giai đoạn mới", "Xây dựng lực lượng quân đội nhân dân theo hướng cách mạng, chính quy, tinh nhuệ, từng bước hiện đại trong giai đoạn mới"], 0], ["Trong quá trình xây dựng lực lượng vũ trang nhân dân trong giai đoạn mới phải:", ["Quán triệt đầy đủ tinh thần các Nghị quyết của Đảng về tăng cường quốc phòng an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa trong thời kì mới.", "Quán triệt đầy đủ tinh thần các Chỉ thị của Đảng về tăng cường quốc phòng – an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa trong thời kì mới.", "Kiên định mục tiêu lí tưởng xã hội chủ nghĩa, vững vàng trước mọi khó khăn thách thức", "Có tinh thần đoàn kết quân dân, đoàn kết nội bộ, đoàn kết quốc tế tốt."], 0], ["Xây dựng lực lượng dự bị động viên hùng hậu, được huấn luyện và quản lí tốt bảo đảm:", ["Khi cần thiết có thể động viên nhanh theo kế hoạch.", "Thống nhất về bản chất cách mạng, mục tiêu chiến đấu, về ý chí quyết tâm", "Thống nhất ý chí và hành động, tư tưởng và tổ chức của quân đội", "Vững vàng trước mọi khó khăn thử thách, hoàn thành tốt mọi nhiệm vụ được giao"], 0], ["Chính quy trong quân đội thể hiện như thế nào?", ["Là thực hiện thống nhất về mọi mặt (tổ chức, biên chế, trang bị).", "Là thực hiện thống nhất về mọi mặt (tổ chức, biên chế, huấn luyện).", "Là thực hiện thống nhất về mọi mặt (chỉ huy, tác chiến, trang bị).", "Là thực hiện thống nhất về mọi mặt (chỉ huy, biên chế, trang bị)."], 0], ["Tinh nhuệ trong quân đội, công an bao gồm?", ["Tinh nhuệ về chính trị, tinh nhuệ về tổ chức và tinh nhuệ về kĩ chiến thuật:", "Tinh nhuệ về chính trị, tinh nhuệ về biên chế và tinh nhuệ về kĩ chiến thuật:", "Tinh nhuệ về chính trị, tinh nhuệ về tổ chức và tinh nhuệ về tác chiến:", "Tinh nhuệ về chính trị, tinh nhuệ về chỉ huy và tinh nhuệ về kĩ chiến thuật:"], 0], ["Quá trình hiện đại hoá quân đội, công an phải gắn với:", ["Quá trình công nghiệp hoá - hiện đại hoá đất nước, với từng bước phát triển công nghiệp quốc phòng, sản xuất mới, kết hợp phục hồi sửa chữa cải tiến vũ khí trang bị hiện có và mua một số vũ khí cần thiết.", "Quá trình công nghiệp hoá - hiện đại hoá đất nước, với từng bước phát triển công nghiệp quốc phòng, kết hợp phục hồi sửa chữa cải tiến vũ khí trang bị hiện có và mua một số vũ khí cần thiết.", "Mục tiêu của Đảng, Nhà nước về quá trình công nghiệp hoá - hiện đại hoá đất nước", "Nhiệm vụ của Đảng, Nhà nước về quá trình công nghiệp hoá - hiện đại hoá đất nước"], 0], ["Nguyên tắc Đảng lãnh đạo lực lượng vũ trang nhân dân là gì?", ["Tuyệt đối, trực tiếp về mọi mặt", "Trực tiếp về mọi mặt", "Đảng lãnh đạo trực tiếp", "Đảng lãnh đạo tuyệt đối"], 0], ["Một trong những biện pháp chủ yếu xây dựng lực lượng vũ trang nhân dân?", ["Tổ chức các đơn vị phải gọn, mạnh, cơ động; có sức chiến đấu cao.", "Tổ chức các đơn vị phải nhanh, mạnh, cơ động; có sức chiến đấu cao.", "Tổ chức các đơn vị phải vững mạnh, hiện đại và sẵn sàng chiến đấu", "Tổ chức các đơn vị phải hùng hậu, được huấn luyện và quản lý tốt."], 0], ["Xây dựng rèn luyện cán bộ, chiến sĩ quân đội, công an như thế nào để đáp ứng yêu cầu tác chiến hiện đại", ["Có bản lĩnh trí tuệ và năng lực hành động, đáp ứng yêu cầu tác chiến hiện đại", "Có ý chí kiên định không gì lay chuyển được, đáp ứng yêu cầu tác chiến hiện đại", "Có ý chí sắt đá, quyết tâm không gì lay chuyển được, đáp ứng yêu cầu tác chiến hiện đại", "Có bản lĩnh trí tuệ và ý chí sắt đá, đáp ứng yêu cầu tác chiến hiện đại"], 0], ["Ngày thành lập quân đội nhân dân Việt Nam?", ["22/12/1944", "22/12/1945", "22/12/1946", "22/12/1947"], 0], ["Tiền thân của quân đội nhân dân Việt Nam là lực lượng nào?", ["Đội Việt Nam tuyên truyền giải phóng quân", "Đội quân tóc dài.", "Đội thiếu niên tiền phong.", "Đội quân du kích"], 0], ["Ngày truyền thống của lực lượng công an nhân dân là?", ["19/8/1945", "19/8/1944", "19/8/1946", "19/8/1947"], 0], ["“Lực lượng vũ trang nhân dân phải (…), bảo vệ an ninh chính trị, trật tự an toàn xã hội, hoàn thành tốt nhiệm vụ trong mọi tình huống”. Điền từ còn thiếu vào dấu (…)?", ["Luôn trong tư thế sẵn sàng chiến đấu", "Được xây dựng rộng khắp", "Chấp hành nghiêm các chế độ", "Luôn trong thế chủ động"], 0], ["Một trong những quan điểm, nguyên tắc cơ bản xây dựng lực lượng vũ trang nhân dân trong thời kì mới", ["Xây dựng lực lượng vũ trang nhân dân lấy chất lượng là chính, lấy xây dựng chính trị làm cơ sở", "Xây dựng lực lượng vũ trang nhân dân lấy chất lượng đáp ứng yêu cầu tác chiến hiện đại", "Xây dựng lực lượng vũ trang nhân dân phải vững mạnh, hiện đại và sẵn sàng chiến đấu", "Xây dựng lực lượng vũ trang nhân dân phải vững mạnh, tinh nhuệ về kỹ chiến thuật"], 0], ["Quan điểm nào phản ánh chức năng, nhiệm vụ chủ yếu cơ bản, thường xuyên của lực lượng vũ trang nhân dân?", ["Bảo đảm lực lượng vũ trang nhân dân luôn trong tư thế sẵn sàng chiến đấu và chiến đấu thắng lợi", "Xây dựng lực lượng vũ trang nhân dân lấy chất lượng là chính, lấy xây dựng chính trị làm cơ sở", "Giữ vững và tăng cường sự lãnh đạo của Đảng Cộng sản Việt Nam đối với lực lượng vũ trang nhân dân", "Tự lực tự cường xây dựng lực lượng vũ trang"], 0], ["Thực hiện kết hợp kinh tế với quốc phòng, an ninh hiện nay cả nước chia thành mấy vùng kinh tế trọng điểm?", ["3 vùng", "5 vùng", "4 vùng", "2 vùng"], 0], ["Nội dung kết hợp kinh tế với quốc phòng, an ninh trong lĩnh vực đối ngoại ở nước ta trong giai đoạn hiện nay tập trung vào mấy nội dung chính?", ["5 nội dung.", "4 nội dung.", "3 nội dung.", "6 nội dung."], 0], ["Hiện nay các nhà máy công nghiệp quốc phòng có nhiệm vụ gì?", ["Vừa sản xuất hàng quân sự, vừa sản xuất hàng tiêu dùng trong nước và xuất khẩu.", "Sửa chữa, chế tạo, sản xuất các phương tiện kỹ thuật quân sự phục vụ chiến đấu.", "Sản xuất các loại sản phẩm quân dụng và dân sự.", "Sửa chữa phương tiện kỹ thuật quân sự, sản xuất hàng tiêu dùng chất lượng."], 0], ["Quốc phòng là gì?", ["Là công cuộc giữ nước của một quốc gia gồm tổng thể các hoạt động đối nội và đối ngoại.", "Là sử dụng lực lượng vũ trang để bảo vệ tổ quốc.", "Là huy động mọi tiềm lực của đất nước để bảo vệ tổ quốc", "Là bảo vệ tổ quốc, bảo vệ dân tộc."], 0], ["Khẳng định: “Không có gì phụ thuộc vào kinh tế tiên quyết hơn chính quân đội và hạm đội” là của ai?", ["Ph. Ăngghen", "Claudơvit", "V.I.Lênin", "C.Mac"], 0], ["Khẳng định: “Thắng lợi hay thất bại của chiến tranh đều phụ thuộc vào kinh tế” là của ai?", ["Ph. Ăngghen", "Hồ Chí Minh", "V.I.Lênin", "C.Mác"], 0], ["Kết hợp phát triển kinh tế - xã hội với tăng cường củng cố quốc phòng – an ninh thì lĩnh vực nào đóng vai trò là động lực, là nền tảng cho sự phát triển?", ["Khoa học, công nghệ và giáo dục", "Công nghiệp và bưu chính viễn thông", "Giao thông vận tải", "Nông ngư nghiệp"], 0], ["Kết hợp phát triển kinh tế - xã hội với tăng cường củng cố quốc phòng – an ninh thì lĩnh vực nào là quốc sách hàng đầu cho sự phát triển quốc gia?", ["Giáo dục", "Công nghiệp", "Khoa học, công nghệ", "Nông nghiệp"], 0], ["Hiện nay, xây dựng phát triển khoa học công nghệ là nền tảng, động lực để làm gì?", ["Để đẩy mạnh công nghiệp hoá hiện đại hoá đất nước.", "Để đẩy mạnh công nghiệp hóa, phát triển ngành công nghiệp.", "Để phát triển CNH, HĐH nông nghiệp, nông thôn, công nghiệp cao.", "Để đẩy mạnh phát triển nền kinh tế đất nước theo hướng hiện đại."], 0], ["Thực hiện kết hợp kinh tế với quốc phòng, an ninh hiện nay cả nước chia thành những vùng kinh tế trọng điểm nào?", ["Miền Bắc, Miền Trung, Miền Nam.", "Miền núi, Đồng bằng, Thành thị, miền biển", "Miền Bắc, Miền Nam, Miền Đông.", "Miền núi, Trung du, Đồng bằng, Đô thị."], 0], ["Một trong những nội dung kết hợp kinh tế với quốc phòng, an ninh trong giai đoạn hiện nay là gì?", ["Kết hợp kinh tế với quốc phòng, an ninh trong phát triển các vùng lãnh thổ.", "Kết hợp kinh tế với quốc phòng trong phân chia các khu vực kinh tế - địa lý.", "Kết hợp kinh tế với quốc phòng giữa các vùng dân cư và kinh tế.", "Kết hợp kinh tế với quốc phòng trong phân vùng khu vực kinh tế"], 0], ["Một trong những nội dung kết hợp kinh tế với quốc phòng trong giai đoạn hiện nay là gì?", ["Kết hợp kinh tế với quốc phòng trong các ngành, các lĩnh vực kinh tế chủ yếu.", "Kết hợp kinh tế với quốc phòng trong phân chia các khu vực kinh tế - địa lý.", "Kết hợp kinh tế với quốc phòng giữa các vùng dân cư và kinh tế.", "Kết hợp kinh tế với quốc phòng trong phân chia các khu vực kinh tế,"], 0], ["Mục tiêu phát triển kinh tế xã hội của nước ta đến năm 2030 là gì?", ["Phấn đấu đến năm 2030 là nước đang phát triển có công nghiệp hiện đại, thu nhập trung bình cao…", "Phấn đấu đến năm 2030 là nước có thu nhập trung bình cao, phát triển theo hướng hiện đại…", "Phấn đấu đến năm 2030 nước ta cơ bản trở thành một nước công nghiệp phát triển hiện đại."], 0]];
+
+const NUM_QUIZZES = 7;
+const PER_QUIZ = Math.ceil(RAW_QUESTIONS.length / NUM_QUIZZES);
+const LETTERS = ['A', 'B', 'C', 'D'];
+const STORAGE_KEY = 'gdqp_pro_v4';
+
+const QUIZZES = Array.from({ length: NUM_QUIZZES }, (_, idx) => {
+  const start = idx * PER_QUIZ;
+  const end = Math.min(start + PER_QUIZ, RAW_QUESTIONS.length);
+  return {
+    id: idx,
+    title: `Quiz ${idx + 1}`,
+    rangeLabel: `Câu ${start + 1}–${end}`,
+    items: RAW_QUESTIONS.slice(start, end).map((q, offset) => ({
+      globalNum: start + offset + 1,
+      stem: q[0],
+      options: q[1],
+      correct: q[2]
+    }))
+  };
+});
+
+// Subtle Web Audio feedback
+let audioCtx = null;
+function playTone(isCorrect) {
+  if (!state.soundOn) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (isCorrect) {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(880, now + 0.065);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.13);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+  } catch (e) {}
+}
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { shuffleOptions: true, shuffleQuestions: false, autoNext: true, soundOn: true, progress: {} };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      shuffleOptions: state.shuffleOptions,
+      shuffleQuestions: state.shuffleQuestions,
+      autoNext: state.autoNext,
+      soundOn: state.soundOn,
+      progress: state.progress
+    }));
+  } catch (e) {}
+}
+
+const saved = loadSaved();
+const state = {
+  view: 'home',
+  shuffleOptions: saved.shuffleOptions !== false,
+  shuffleQuestions: Boolean(saved.shuffleQuestions),
+  autoNext: saved.autoNext !== false,
+  soundOn: saved.soundOn !== false,
+  progress: saved.progress || {},
+  activeQuizId: null,
+  mode: 'single',
+  isRedemption: false,
+  sessionItems: [],
+  currentIdx: 0,
+  points: 0,
+  streak: 0,
+  bestStreak: 0,
+  lastEarned: 0,
+  reviewFilter: 'all',
+  sheetOpen: false
+};
+
+let autoTimer = null;
+function clearAutoTimer() {
+  if (autoTimer) {
+    clearTimeout(autoTimer);
+    autoTimer = null;
+  }
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function prepareSessionItems(items) {
+  const ordered = state.shuffleQuestions ? shuffleArray(items) : items;
+  return ordered.map(item => {
+    const mapped = item.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === item.correct
+    }));
+    return {
+      globalNum: item.globalNum,
+      stem: item.stem,
+      options: state.shuffleOptions ? shuffleArray(mapped) : mapped,
+      chosenIdx: null
+    };
+  });
+}
+
+function startQuiz(quizId, wrongOnlyItems = null) {
+  clearAutoTimer();
+  const quiz = QUIZZES[quizId];
+  state.activeQuizId = quizId;
+  state.isRedemption = Boolean(wrongOnlyItems);
+  state.sessionItems = prepareSessionItems(wrongOnlyItems || quiz.items);
+  state.currentIdx = 0;
+  state.points = 0;
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.lastEarned = 0;
+  state.reviewFilter = 'all';
+  state.sheetOpen = false;
+  state.view = 'quiz';
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function getSessionStats() {
+  const total = state.sessionItems.length;
+  let answered = 0;
+  let correct = 0;
+  for (const item of state.sessionItems) {
+    if (item.chosenIdx !== null) {
+      answered++;
+      if (item.options[item.chosenIdx].isCorrect) correct++;
+    }
+  }
+  return { total, answered, correct };
+}
+
+function updateQuizProgress() {
+  if (state.isRedemption) return;
+  const qid = state.activeQuizId;
+  const { total, answered, correct } = getSessionStats();
+  const prev = state.progress[qid] || { bestScore: 0, total, answeredCount: 0 };
+  state.progress[qid] = {
+    total,
+    answeredCount: answered,
+    bestScore: answered === total ? Math.max(prev.bestScore || 0, correct) : (prev.bestScore || 0),
+    completed: prev.completed || answered === total
+  };
+  saveState();
+}
+
+const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const CROSS_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+// Zero-lag surgical DOM update when picking an option
+function selectOption(itemIdx, optIdx, cardEl) {
+  const item = state.sessionItems[itemIdx];
+  if (item.chosenIdx !== null) return;
+  clearAutoTimer();
+
+  item.chosenIdx = optIdx;
+  const isCorrect = item.options[optIdx].isCorrect;
+  if (isCorrect) {
+    state.streak++;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+    state.lastEarned = 100 + Math.min(state.streak - 1, 5) * 20;
+    state.points += state.lastEarned;
+  } else {
+    state.streak = 0;
+    state.lastEarned = 0;
+  }
+
+  playTone(isCorrect);
+  updateQuizProgress();
+
+  const scope = cardEl || appEl;
+  const btns = scope.querySelectorAll(`.opt-card[data-item="${itemIdx}"]`);
+  const correctIdx = item.options.findIndex(o => o.isCorrect);
+
+  btns.forEach((b, oi) => {
+    b.disabled = true;
+    const iconEl = b.querySelector('.opt-check');
+    if (oi === correctIdx) {
+      b.classList.add('correct');
+      if (iconEl) iconEl.innerHTML = CHECK_SVG;
+    } else if (oi === optIdx) {
+      b.classList.add('wrong');
+      if (iconEl) iconEl.innerHTML = CROSS_SVG;
+    } else {
+      b.classList.add('dimmed');
+    }
+  });
+
+  const { total, correct } = getSessionStats();
+  const pillPts = document.getElementById('pill-pts');
+  if (pillPts) pillPts.textContent = `${state.points}đ`;
+  const pillStreak = document.getElementById('pill-streak');
+  if (pillStreak) {
+    pillStreak.textContent = state.streak >= 2 ? `🔥${state.streak}` : '';
+    pillStreak.style.display = state.streak >= 2 ? 'inline' : 'none';
+  }
+  const qScore = document.getElementById('q-score-tag');
+  if (qScore) qScore.textContent = `Đúng ${correct}`;
+
+  if (state.mode === 'single') {
+    const dock = document.getElementById('bottom-dock');
+    const fbText = document.getElementById('dock-fb-text');
+    const fbPts = document.getElementById('dock-fb-pts');
+    const nextBtn = document.getElementById('dock-next-btn');
+    const isLast = state.currentIdx === total - 1;
+
+    if (dock && fbText && fbPts && nextBtn) {
+      dock.classList.remove('is-correct', 'is-wrong');
+      dock.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      fbText.textContent = isCorrect
+        ? (state.streak >= 3 ? `Chính xác! Chuỗi ${state.streak} 🔥` : 'Chính xác!')
+        : `Chưa đúng · Đáp án đúng là ${LETTERS[correctIdx]}`;
+      fbPts.textContent = isCorrect ? `+${state.lastEarned}đ` : '0đ';
+      nextBtn.textContent = isLast ? 'Xem kết quả →' : 'Tiếp theo →';
+    }
+
+    if (state.autoNext) {
+      const delay = isCorrect ? 850 : 1400;
+      autoTimer = setTimeout(() => {
+        if (state.view !== 'quiz' || state.mode !== 'single' || state.sheetOpen) return;
+        if (state.currentIdx < total - 1) {
+          state.currentIdx++;
+          render();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        } else {
+          finishQuiz();
+        }
+      }, delay);
+    }
+  }
+}
+
+function finishQuiz() {
+  clearAutoTimer();
+  updateQuizProgress();
+  state.sheetOpen = false;
+  state.view = 'result';
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderHome() {
+  const tilesHtml = QUIZZES.map((q, i) => {
+    const p = state.progress[q.id];
+    const isDone = p && p.completed;
+    const isLast = i === QUIZZES.length - 1;
+    const statusText = isDone
+      ? `${p.bestScore}/${q.items.length}`
+      : (p && p.answeredCount > 0 ? `${p.answeredCount}/${q.items.length}` : `${q.items.length} câu`);
+
+    if (isLast) {
+      return `
+        <button class="quiz-tile span-full ${isDone ? 'done' : ''}" data-action="open-quiz" data-id="${q.id}">
+          <div class="span-full-left">
+            <span class="quiz-index">0${q.id + 1}</span>
+            <div>
+              <div class="quiz-tile-title">${q.title}</div>
+              <div class="quiz-tile-range">${q.rangeLabel}</div>
+            </div>
+          </div>
+          <div class="span-full-right">
+            <span class="quiz-status">${statusText}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </button>
+      `;
+    }
+
+    return `
+      <button class="quiz-tile ${isDone ? 'done' : ''}" data-action="open-quiz" data-id="${q.id}">
+        <div class="quiz-tile-top">
+          <span class="quiz-index">0${q.id + 1}</span>
+          <span class="quiz-status">${statusText}</span>
+        </div>
+        <div>
+          <div class="quiz-tile-title">${q.title}</div>
+          <div class="quiz-tile-range">${q.rangeLabel}</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  return `
+    <main class="home-wrap">
+      <header class="hero-header">
+        <div>
+          <div class="hero-eyebrow">GDQP-AN · 147 câu</div>
+          <h1 class="hero-title">Ôn thi Trắc nghiệm</h1>
+          <p class="hero-sub">7 bộ đề ngắn gọn · 21 câu mỗi quiz</p>
+        </div>
+        ${Object.keys(state.progress).length > 0 ? `<button class="hero-reset" data-action="clear-progress">Xóa điểm</button>` : ''}
+      </header>
+
+      <div class="prefs-card" role="group" aria-label="Tùy chọn làm bài">
+        <button class="pref-btn" data-action="toggle-shuffle-opt" aria-pressed="${state.shuffleOptions}">
+          <span class="pref-indicator"></span>Trộn đáp án
+        </button>
+        <button class="pref-btn" data-action="toggle-shuffle-q" aria-pressed="${state.shuffleQuestions}">
+          <span class="pref-indicator"></span>Trộn câu hỏi
+        </button>
+        <button class="pref-btn" data-action="toggle-autonext" aria-pressed="${state.autoNext}">
+          <span class="pref-indicator"></span>Tự chuyển
+        </button>
+      </div>
+
+      <section class="quiz-grid" aria-label="Danh sách 7 Quiz">
+        ${tilesHtml}
+      </section>
+    </main>
+  `;
+}
+
+function renderOptionsHtml(item, itemIdx) {
+  const answered = item.chosenIdx !== null;
+  return item.options.map((opt, oi) => {
+    let cls = '';
+    let icon = '';
+    if (answered) {
+      if (opt.isCorrect) { cls = 'correct'; icon = CHECK_SVG; }
+      else if (oi === item.chosenIdx) { cls = 'wrong'; icon = CROSS_SVG; }
+      else { cls = 'dimmed'; }
+    }
+    return `
+      <button class="opt-card ${cls}" ${answered ? 'disabled' : ''} data-action="choose" data-item="${itemIdx}" data-opt="${oi}">
+        <span class="opt-key">${LETTERS[oi] || (oi + 1)}</span>
+        <span class="opt-label">${escapeHtml(opt.text)}</span>
+        <span class="opt-check" aria-hidden="true">${icon}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderQuiz() {
+  const quiz = QUIZZES[state.activeQuizId];
+  const { total, answered, correct } = getSessionStats();
+
+  const topbar = `
+    <header class="topbar">
+      <button class="top-btn" data-action="go-home" aria-label="Quay lại">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <button class="top-pill-center" data-action="${state.mode === 'single' ? 'open-sheet' : 'noop'}">
+        <span>${state.isRedemption ? 'Gỡ điểm' : quiz.title}</span>
+        <span class="top-pill-divider"></span>
+        <span>${state.mode === 'single' ? `${state.currentIdx + 1}/${total}` : `${answered}/${total}`}</span>
+        <span class="top-pill-divider"></span>
+        <span class="top-pill-pts" id="pill-pts">${state.points}đ</span>
+        <span class="top-pill-streak" id="pill-streak" style="display:${state.streak >= 2 ? 'inline' : 'none'}">${state.streak >= 2 ? `🔥${state.streak}` : ''}</span>
+      </button>
+
+      <div class="top-actions">
+        <button class="top-btn" data-action="toggle-sound" aria-label="Âm thanh">
+          ${state.soundOn
+            ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`
+            : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+          }
+        </button>
+        <button class="top-btn" data-action="toggle-mode" aria-label="${state.mode === 'single' ? 'Xem dạng danh sách' : 'Xem từng câu'}" title="${state.mode === 'single' ? 'Dạng danh sách' : 'Dạng từng câu'}">
+          ${state.mode === 'single'
+            ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`
+            : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/></svg>`
+          }
+        </button>
+      </div>
+    </header>
+  `;
+
+  if (state.mode === 'list') {
+    const blocks = state.sessionItems.map((item, idx) => `
+      <article class="list-block">
+        <div class="q-kicker" style="margin-bottom:0">
+          <span class="q-num-tag">Câu ${idx + 1}/${total} · #${item.globalNum}</span>
+        </div>
+        <h2 class="q-stem">${escapeHtml(item.stem)}</h2>
+        <div class="options-stack">
+          ${renderOptionsHtml(item, idx)}
+        </div>
+      </article>
+    `).join('');
+
+    return `
+      ${topbar}
+      <main class="list-wrap">
+        ${blocks}
+        <div class="dock-row" style="padding-top:4px">
+          <button class="dock-btn-ghost" style="flex:1" data-action="restart-quiz">Làm lại</button>
+          <button class="dock-btn-primary" style="flex:1.4" data-action="finish-quiz">Nộp bài & Xem kết quả</button>
+        </div>
+      </main>
+    `;
+  }
+
+  const item = state.sessionItems[state.currentIdx];
+  const isLast = state.currentIdx === total - 1;
+  const isAnswered = item.chosenIdx !== null;
+  const isCorrect = isAnswered && item.options[item.chosenIdx].isCorrect;
+  const correctIdx = item.options.findIndex(o => o.isCorrect);
+  const dockCls = isAnswered ? (isCorrect ? 'is-correct' : 'is-wrong') : '';
+
+  const sheetHtml = state.sheetOpen ? `
+    <div class="sheet-mask" data-action="close-sheet">
+      <div class="sheet-panel" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span class="sheet-title">Chuyển nhanh câu hỏi (${answered}/${total})</span>
+          <button class="top-btn" style="width:32px;height:32px;border-radius:99px" data-action="close-sheet" aria-label="Đóng">✕</button>
+        </div>
+        <div class="q-jump-grid">
+          ${state.sessionItems.map((it, i) => {
+            let cls = '';
+            if (it.chosenIdx !== null) cls = it.options[it.chosenIdx].isCorrect ? 'ok' : 'bad';
+            if (i === state.currentIdx) cls += ' current';
+            return `<button class="q-jump-cell ${cls}" data-action="jump" data-idx="${i}">${i + 1}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  ` : '';
+
+  return `
+    ${topbar}
+    <main class="quiz-stage">
+      <section class="question-card">
+        <div class="q-kicker">
+          <span class="q-num-tag">Câu ${String(state.currentIdx + 1).padStart(2, '0')} · Gốc #${item.globalNum}</span>
+          <span class="q-score-tag" id="q-score-tag">Đúng ${correct}</span>
+        </div>
+        <h2 class="q-stem">${escapeHtml(item.stem)}</h2>
+      </section>
+
+      <section class="options-stack" aria-label="Các đáp án">
+        ${renderOptionsHtml(item, state.currentIdx)}
+      </section>
+    </main>
+
+    <footer class="bottom-dock ${dockCls}" id="bottom-dock">
+      <div class="dock-feedback">
+        <span id="dock-fb-text">${isAnswered ? (isCorrect ? 'Chính xác!' : `Chưa đúng · Đáp án đúng là ${LETTERS[correctIdx]}`) : ''}</span>
+        <span class="dock-pts" id="dock-fb-pts">${isAnswered ? (isCorrect ? `+${state.lastEarned || 100}đ` : '0đ') : ''}</span>
+      </div>
+      <div class="dock-row">
+        <button class="dock-btn-ghost" data-action="prev" ${state.currentIdx === 0 ? 'disabled' : ''}>← Trước</button>
+        <button class="dock-btn-primary" id="dock-next-btn" data-action="${isLast ? 'finish-quiz' : 'next'}">${isLast ? 'Xem kết quả →' : (isAnswered ? 'Tiếp theo →' : 'Bỏ qua →')}</button>
+      </div>
+    </footer>
+    ${sheetHtml}
+  `;
+}
+
+function renderResult() {
+  const quiz = QUIZZES[state.activeQuizId];
+  const { total, correct } = getSessionStats();
+  const pct = Math.round((correct / total) * 100);
+  const wrongCount = state.sessionItems.filter(it => it.chosenIdx === null || !it.options[it.chosenIdx].isCorrect).length;
+  const hasNext = state.activeQuizId < NUM_QUIZZES - 1;
+
+  const r = 48;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - pct / 100);
+  const strokeColor = pct >= 80 ? '#10B981' : (pct >= 50 ? '#2563EB' : '#EF4444');
+
+  const filtered = state.sessionItems.filter(it => {
+    const ok = it.chosenIdx !== null && it.options[it.chosenIdx].isCorrect;
+    if (state.reviewFilter === 'wrong') return !ok;
+    if (state.reviewFilter === 'correct') return ok;
+    return true;
+  });
+
+  const reviewCards = filtered.map(it => {
+    const ok = it.chosenIdx !== null && it.options[it.chosenIdx].isCorrect;
+    const correctOpt = it.options.find(o => o.isCorrect);
+    const chosenOpt = it.chosenIdx !== null ? it.options[it.chosenIdx] : null;
+    return `
+      <article class="review-card">
+        <div class="review-q-head">
+          <span class="review-q-num">CÂU #${it.globalNum}</span>
+          <span class="review-pill ${ok ? 'ok' : 'bad'}">${ok ? 'Đúng' : (chosenOpt ? 'Sai' : 'Bỏ qua')}</span>
+        </div>
+        <div class="review-stem">${escapeHtml(it.stem)}</div>
+        ${!ok && chosenOpt ? `<div class="review-ans-row bad">${escapeHtml(chosenOpt.text)}</div>` : ''}
+        <div class="review-ans-row ok">✓ ${escapeHtml(correctOpt.text)}</div>
+      </article>
+    `;
+  }).join('');
+
+  return `
+    <header class="topbar">
+      <button class="top-btn" data-action="go-home" aria-label="Về trang chủ">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="top-pill-center">
+        <span>Tổng kết ${quiz.title}</span>
+      </div>
+      <div style="width:38px"></div>
+    </header>
+
+    <main class="result-wrap">
+      <section class="result-hero">
+        <div class="ring-wrap">
+          <svg class="ring-svg" width="116" height="116" viewBox="0 0 116 116">
+            <circle cx="58" cy="58" r="${r}" fill="none" stroke="#F1F5F9" stroke-width="10"/>
+            <circle cx="58" cy="58" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
+          </svg>
+          <div class="ring-label">
+            <span class="ring-pct">${pct}%</span>
+            <span class="ring-sub">Chính xác</span>
+          </div>
+        </div>
+
+        <h2 class="result-title">${pct >= 85 ? 'Làm tốt lắm!' : (pct >= 60 ? 'Khá ổn rồi!' : 'Cố gắng thêm nhé!')}</h2>
+        <p class="result-pts">Tổng điểm: <strong>${state.points}đ</strong> · ${quiz.rangeLabel}</p>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-val ok">${correct}</div>
+            <div class="metric-name">Câu đúng</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val err">${wrongCount}</div>
+            <div class="metric-name">Câu sai</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val warn">🔥 ${state.bestStreak}</div>
+            <div class="metric-name">Chuỗi max</div>
+          </div>
+        </div>
+
+        <div class="result-cta">
+          ${wrongCount > 0 ? `<button class="cta-btn cta-red" data-action="redemption">Gỡ điểm (${wrongCount} câu sai)</button>` : ''}
+          ${hasNext ? `<button class="cta-btn cta-brand" data-action="next-quiz">Làm tiếp Quiz ${state.activeQuizId + 2} →</button>` : ''}
+          <button class="cta-btn cta-dark" data-action="restart-quiz">Chơi lại ${quiz.title}</button>
+          <button class="cta-btn cta-soft" data-action="go-home">Về danh sách 7 Quiz</button>
+        </div>
+      </section>
+
+      <div class="review-bar">
+        <h3 class="review-heading">Xem lại bài</h3>
+        <div class="seg-tabs">
+          <button class="seg-tab ${state.reviewFilter === 'all' ? 'active' : ''}" data-action="filter-review" data-filter="all">Tất cả</button>
+          <button class="seg-tab ${state.reviewFilter === 'wrong' ? 'active' : ''}" data-action="filter-review" data-filter="wrong">Sai (${wrongCount})</button>
+          <button class="seg-tab ${state.reviewFilter === 'correct' ? 'active' : ''}" data-action="filter-review" data-filter="correct">Đúng (${correct})</button>
+        </div>
+      </div>
+
+      <section class="review-stack">
+        ${reviewCards || '<div style="text-align:center;color:#94A3B8;font-size:0.88rem;padding:20px">Không có câu hỏi nào.</div>'}
+      </section>
+    </main>
+  `;
+}
+
+const appEl = document.getElementById('app');
+
+function render() {
+  if (state.view === 'home') appEl.innerHTML = renderHome();
+  else if (state.view === 'quiz') appEl.innerHTML = renderQuiz();
+  else appEl.innerHTML = renderResult();
+}
+
+appEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+
+  if (action === 'open-quiz') {
+    startQuiz(Number(btn.dataset.id));
+  } else if (action === 'toggle-shuffle-opt') {
+    state.shuffleOptions = !state.shuffleOptions;
+    saveState();
+    render();
+  } else if (action === 'toggle-shuffle-q') {
+    state.shuffleQuestions = !state.shuffleQuestions;
+    saveState();
+    render();
+  } else if (action === 'toggle-autonext') {
+    state.autoNext = !state.autoNext;
+    saveState();
+    render();
+  } else if (action === 'toggle-sound') {
+    state.soundOn = !state.soundOn;
+    saveState();
+    render();
+  } else if (action === 'clear-progress') {
+    if (confirm('Xóa toàn bộ điểm đã lưu của 7 quiz?')) {
+      state.progress = {};
+      saveState();
+      render();
+    }
+  } else if (action === 'go-home') {
+    clearAutoTimer();
+    state.view = 'home';
+    state.sheetOpen = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (action === 'toggle-mode') {
+    clearAutoTimer();
+    state.mode = state.mode === 'single' ? 'list' : 'single';
+    state.sheetOpen = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (action === 'choose') {
+    selectOption(Number(btn.dataset.item), Number(btn.dataset.opt), btn.closest('.list-block') || appEl);
+  } else if (action === 'prev') {
+    clearAutoTimer();
+    if (state.currentIdx > 0) {
+      state.currentIdx--;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  } else if (action === 'next') {
+    clearAutoTimer();
+    if (state.currentIdx < state.sessionItems.length - 1) {
+      state.currentIdx++;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  } else if (action === 'open-sheet') {
+    clearAutoTimer();
+    state.sheetOpen = true;
+    render();
+  } else if (action === 'close-sheet') {
+    state.sheetOpen = false;
+    render();
+  } else if (action === 'jump') {
+    clearAutoTimer();
+    state.currentIdx = Number(btn.dataset.idx);
+    state.sheetOpen = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (action === 'finish-quiz') {
+    finishQuiz();
+  } else if (action === 'restart-quiz') {
+    startQuiz(state.activeQuizId);
+  } else if (action === 'next-quiz') {
+    if (state.activeQuizId < NUM_QUIZZES - 1) startQuiz(state.activeQuizId + 1);
+  } else if (action === 'redemption') {
+    const wrongNums = new Set(
+      state.sessionItems
+        .filter(it => it.chosenIdx === null || !it.options[it.chosenIdx].isCorrect)
+        .map(it => it.globalNum)
+    );
+    const quiz = QUIZZES[state.activeQuizId];
+    const wrongItems = quiz.items.filter(it => wrongNums.has(it.globalNum));
+    if (wrongItems.length > 0) startQuiz(state.activeQuizId, wrongItems);
+  } else if (action === 'filter-review') {
+    state.reviewFilter = btn.dataset.filter;
+    render();
+  }
+});
+
+// Keyboard shortcuts (desktop)
+document.addEventListener('keydown', (e) => {
+  if (state.view !== 'quiz' || state.mode !== 'single' || state.sheetOpen) return;
+  const item = state.sessionItems[state.currentIdx];
+  const key = e.key.toLowerCase();
+
+  if (item.chosenIdx === null) {
+    const idxMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+    if (key in idxMap && idxMap[key] < item.options.length) {
+      selectOption(state.currentIdx, idxMap[key], appEl);
+      return;
+    }
+  }
+
+  if (e.key === 'ArrowRight' || (e.key === 'Enter' && item.chosenIdx !== null)) {
+    clearAutoTimer();
+    if (state.currentIdx < state.sessionItems.length - 1) {
+      state.currentIdx++;
+      render();
+    } else if (e.key === 'Enter') {
+      finishQuiz();
+    }
+  } else if (e.key === 'ArrowLeft' && state.currentIdx > 0) {
+    clearAutoTimer();
+    state.currentIdx--;
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
