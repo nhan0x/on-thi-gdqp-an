@@ -996,6 +996,186 @@
   .q-jump-cell.current { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); }
   .q-jump-cell.ok { background: var(--ok-soft); color: var(--ok-ink); }
   .q-jump-cell.bad { background: var(--err-soft); color: var(--err-ink); }
+
+  /* ========================================
+     AUTH SCREEN (JWT COOKIE LOGIN / REGISTER)
+     ======================================== */
+  .auth-wrap {
+    flex: 1;
+    padding: calc(28px + var(--safe-top)) 16px calc(32px + var(--safe-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .auth-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 24px;
+    padding: 24px 20px 22px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .auth-head {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .auth-title {
+    margin: 6px 0 4px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .auth-sub {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--canvas);
+    padding: 4px;
+    border-radius: 13px;
+    margin-bottom: 16px;
+  }
+
+  .auth-tab {
+    height: 38px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .auth-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .field-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    padding-left: 2px;
+  }
+
+  .field-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 13px;
+    border: 1.5px solid var(--hairline);
+    background: var(--canvas);
+    font: inherit;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+
+  .field-input:focus {
+    border-color: var(--brand);
+    background: var(--surface);
+  }
+
+  .auth-error {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--err-ink);
+    background: var(--err-soft);
+    padding: 9px 12px;
+    border-radius: 11px;
+    margin-bottom: 12px;
+  }
+
+  .auth-hint {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--ink-3);
+  }
+
+  .user-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 9px 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .user-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .user-id {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .user-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mini-pill-btn {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--surface-muted);
+    padding: 6px 10px;
+    border-radius: 99px;
+  }
+
+  .mini-pill-btn:active {
+    transform: scale3d(0.95, 0.95, 1);
+  }
+
+  .mini-pill-btn.danger {
+    color: var(--err-ink);
+    background: var(--err-soft);
+  }
 </style>
 </head>
 <body>
@@ -1112,7 +1292,7 @@ const RAW_QUESTIONS = [["Chiến lược “Diễn biến hòa bình” là chi�
 const NUM_QUIZZES = 7;
 const PER_QUIZ = Math.ceil(RAW_QUESTIONS.length / NUM_QUIZZES);
 const LETTERS = ['A', 'B', 'C', 'D'];
-const STORAGE_KEY = 'gdqp_pro_v4';
+const STORAGE_KEY = 'gdqp_pro_v5';
 
 const QUIZZES = Array.from({ length: NUM_QUIZZES }, (_, idx) => {
   const start = idx * PER_QUIZ;
@@ -1172,27 +1352,122 @@ function playTone(isCorrect) {
   } catch (e) {}
 }
 
-function loadSaved() {
+const ACCOUNTS_KEY = 'gdqp_accounts_v1';
+const JWT_COOKIE_NAME = 'gdqp_jwt';
+const JWT_FALLBACK_KEY = 'gdqp_jwt_fallback';
+const JWT_SECRET = 'gdqp_an_2026_quiz_secret_v1';
+const JWT_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+
+function b64urlEncode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function b64urlDecode(str) {
+  const pad = str.length % 4 ? '='.repeat(4 - (str.length % 4)) : '';
+  const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+// Fast deterministic signature (sync, 0ms latency, works on http/https/file)
+function signInput(input) {
+  let h1 = 0xdeadbeef ^ input.length;
+  let h2 = 0x41c6ce57 ^ input.length;
+  const full = input + '.' + JWT_SECRET;
+  for (let i = 0; i < full.length; i++) {
+    const ch = full.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  const hex = ((h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0'));
+  return b64urlEncode(hex);
+}
+
+function createJwt(mssv) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = b64urlEncode(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const payload = b64urlEncode(JSON.stringify({ sub: mssv, iat: now, exp: now + JWT_MAX_AGE }));
+  const sig = signInput(`${header}.${payload}`);
+  return `${header}.${payload}.${sig}`;
+}
+
+function verifyJwt(token) {
+  if (!token || typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [header, payload, sig] = parts;
+  if (signInput(`${header}.${payload}`) !== sig) return null;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const data = JSON.parse(b64urlDecode(payload));
+    if (!data.sub || !data.exp || data.exp < Math.floor(Date.now() / 1000)) return null;
+    return data;
+  } catch (e) {
+    return null;
+  }
+}
+
+function setJwtCookie(token) {
+  document.cookie = `${JWT_COOKIE_NAME}=${encodeURIComponent(token)}; path=/; max-age=${JWT_MAX_AGE}; SameSite=Lax`;
+  try { localStorage.setItem(JWT_FALLBACK_KEY, token); } catch (e) {}
+}
+
+function getJwtCookie() {
+  const match = document.cookie.match(new RegExp('(?:^|; )' + JWT_COOKIE_NAME + '=([^;]*)'));
+  if (match && match[1]) return decodeURIComponent(match[1]);
+  try { return localStorage.getItem(JWT_FALLBACK_KEY); } catch (e) {}
+  return null;
+}
+
+function clearJwtCookie() {
+  document.cookie = `${JWT_COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
+  try { localStorage.removeItem(JWT_FALLBACK_KEY); } catch (e) {}
+}
+
+function loadAccounts() {
+  try {
+    const raw = localStorage.getItem(ACCOUNTS_KEY);
     if (raw) return JSON.parse(raw);
   } catch (e) {}
-  return { shuffleOptions: true, shuffleQuestions: false, autoNext: true, soundOn: true, progress: {} };
+  return {};
+}
+
+function saveAccounts(accounts) {
+  try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); } catch (e) {}
+}
+
+function userStorageKey(mssv) {
+  return `gdqp_user_${mssv.toLowerCase()}`;
+}
+
+function loadUserData(mssv) {
+  try {
+    const raw = localStorage.getItem(userStorageKey(mssv));
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { shuffleOptions: true, shuffleQuestions: false, autoNext: true, soundOn: true, progress: {}, sessions: {} };
 }
 
 let saveScheduled = false;
 function saveState() {
-  if (saveScheduled) return;
+  if (!state.currentUser || saveScheduled) return;
   saveScheduled = true;
+  const mssv = state.currentUser;
   const run = () => {
     saveScheduled = false;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      localStorage.setItem(userStorageKey(mssv), JSON.stringify({
         shuffleOptions: state.shuffleOptions,
         shuffleQuestions: state.shuffleQuestions,
         autoNext: state.autoNext,
         soundOn: state.soundOn,
-        progress: state.progress
+        progress: state.progress,
+        sessions: state.sessions
       }));
     } catch (e) {}
   };
@@ -1200,14 +1475,21 @@ function saveState() {
   else setTimeout(run, 0);
 }
 
-const saved = loadSaved();
+const initialJwt = verifyJwt(getJwtCookie());
+const initialUser = initialJwt ? initialJwt.sub : null;
+const initialData = initialUser ? loadUserData(initialUser) : { shuffleOptions: true, shuffleQuestions: false, autoNext: true, soundOn: true, progress: {}, sessions: {} };
+
 const state = {
-  view: 'home',
-  shuffleOptions: saved.shuffleOptions !== false,
-  shuffleQuestions: Boolean(saved.shuffleQuestions),
-  autoNext: saved.autoNext !== false,
-  soundOn: saved.soundOn !== false,
-  progress: saved.progress || {},
+  currentUser: initialUser,
+  authTab: 'login', // 'login' | 'register'
+  authError: '',
+  view: initialUser ? 'home' : 'auth',
+  shuffleOptions: initialData.shuffleOptions !== false,
+  shuffleQuestions: Boolean(initialData.shuffleQuestions),
+  autoNext: initialData.autoNext !== false,
+  soundOn: initialData.soundOn !== false,
+  progress: initialData.progress || {},
+  sessions: initialData.sessions || {},
   activeQuizId: null,
   mode: 'single',
   isRedemption: false,
@@ -1220,6 +1502,34 @@ const state = {
   reviewFilter: 'all',
   sheetOpen: false
 };
+
+function applyUserSession(mssv) {
+  const data = loadUserData(mssv);
+  state.currentUser = mssv;
+  state.authError = '';
+  state.shuffleOptions = data.shuffleOptions !== false;
+  state.shuffleQuestions = Boolean(data.shuffleQuestions);
+  state.autoNext = data.autoNext !== false;
+  state.soundOn = data.soundOn !== false;
+  state.progress = data.progress || {};
+  state.sessions = data.sessions || {};
+  state.view = 'home';
+  setJwtCookie(createJwt(mssv));
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function logoutUser() {
+  clearAutoTimer();
+  clearJwtCookie();
+  state.currentUser = null;
+  state.activeQuizId = null;
+  state.authTab = 'login';
+  state.authError = '';
+  state.view = 'auth';
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
 
 let autoTimer = null;
 function clearAutoTimer() {
@@ -1254,16 +1564,29 @@ function prepareSessionItems(items) {
   });
 }
 
-function startQuiz(quizId, wrongOnlyItems = null) {
+function startQuiz(quizId, wrongOnlyItems = null, forceFresh = false) {
   clearAutoTimer();
   const quiz = QUIZZES[quizId];
   state.activeQuizId = quizId;
   state.isRedemption = Boolean(wrongOnlyItems);
-  state.sessionItems = prepareSessionItems(wrongOnlyItems || quiz.items);
-  state.currentIdx = 0;
-  state.points = 0;
-  state.streak = 0;
-  state.bestStreak = 0;
+
+  // Resume saved in-progress session for this user & quiz if available
+  const savedSess = !wrongOnlyItems && !forceFresh ? state.sessions[quizId] : null;
+  if (savedSess && Array.isArray(savedSess.items) && savedSess.items.length === quiz.items.length) {
+    state.sessionItems = savedSess.items;
+    state.currentIdx = Math.min(savedSess.currentIdx || 0, savedSess.items.length - 1);
+    state.points = savedSess.points || 0;
+    state.streak = savedSess.streak || 0;
+    state.bestStreak = savedSess.bestStreak || 0;
+  } else {
+    state.sessionItems = prepareSessionItems(wrongOnlyItems || quiz.items);
+    state.currentIdx = 0;
+    state.points = 0;
+    state.streak = 0;
+    state.bestStreak = 0;
+    if (!wrongOnlyItems) delete state.sessions[quizId];
+  }
+
   state.lastEarned = 0;
   state.reviewFilter = 'all';
   state.sheetOpen = false;
@@ -1296,6 +1619,18 @@ function updateQuizProgress() {
     bestScore: answered === total ? Math.max(prev.bestScore || 0, correct) : (prev.bestScore || 0),
     completed: prev.completed || answered === total
   };
+  if (answered > 0 && answered < total) {
+    const nextUnanswered = state.sessionItems.findIndex(it => it.chosenIdx === null);
+    state.sessions[qid] = {
+      items: state.sessionItems,
+      currentIdx: nextUnanswered >= 0 ? nextUnanswered : state.currentIdx,
+      points: state.points,
+      streak: state.streak,
+      bestStreak: state.bestStreak
+    };
+  } else if (answered === total) {
+    delete state.sessions[qid];
+  }
   saveState();
 }
 
@@ -1404,14 +1739,53 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function renderAuth() {
+  const isReg = state.authTab === 'register';
+  return `
+    <main class="auth-wrap">
+      <section class="auth-card">
+        <div class="auth-head">
+          <div class="hero-eyebrow" style="margin-bottom:6px">GDQP-AN · 147 câu</div>
+          <h1 class="auth-title">${isReg ? 'Đăng ký tài khoản' : 'Đăng nhập ôn thi'}</h1>
+          <p class="auth-sub">Lưu tiến độ làm bài riêng cho từng MSSV</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab ${!isReg ? 'active' : ''}" data-action="auth-tab" data-tab="login">Đăng nhập</button>
+          <button type="button" class="auth-tab ${isReg ? 'active' : ''}" data-action="auth-tab" data-tab="register">Đăng ký</button>
+        </div>
+
+        ${state.authError ? `<div class="auth-error">${escapeHtml(state.authError)}</div>` : ''}
+
+        <form id="auth-form" autocomplete="on">
+          <div class="field-group">
+            <label class="field-label" for="auth-mssv">Tài khoản (MSSV)</label>
+            <input class="field-input" id="auth-mssv" name="mssv" type="text" placeholder="Nhập MSSV (VD: SE180123)" autocomplete="username" autocapitalize="characters" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auth-pass">Mật khẩu (mặc định là 1)</label>
+            <input class="field-input" id="auth-pass" name="password" type="password" value="1" placeholder="Mặc định: 1" autocomplete="${isReg ? 'new-password' : 'current-password'}" required />
+          </div>
+          <button type="submit" class="cta-btn cta-brand" style="margin-top:6px">
+            ${isReg ? 'Tạo tài khoản & Bắt đầu →' : 'Đăng nhập →'}
+          </button>
+        </form>
+
+        <p class="auth-hint">Tự động lưu phiên đăng nhập bằng JWT Cookie (30 ngày)</p>
+      </section>
+    </main>
+  `;
+}
+
 function renderHome() {
   const tilesHtml = QUIZZES.map((q, i) => {
     const p = state.progress[q.id];
-    const isDone = p && p.completed;
+    const hasInProgress = Boolean(state.sessions[q.id]);
+    const isDone = p && p.completed && !hasInProgress;
     const isLast = i === QUIZZES.length - 1;
-    const statusText = isDone
-      ? `${p.bestScore}/${q.items.length}`
-      : (p && p.answeredCount > 0 ? `${p.answeredCount}/${q.items.length}` : `${q.items.length} câu`);
+    const statusText = hasInProgress
+      ? `Tiếp ${p.answeredCount}/${q.items.length}`
+      : (isDone ? `${p.bestScore}/${q.items.length}` : `${q.items.length} câu`);
 
     if (isLast) {
       return `
@@ -1445,15 +1819,27 @@ function renderHome() {
     `;
   }).join('');
 
+  const initials = (state.currentUser || 'SV').slice(-2).toUpperCase();
+
   return `
     <main class="home-wrap">
+      <div class="user-bar">
+        <div class="user-info">
+          <span class="user-dot">${escapeHtml(initials)}</span>
+          <span class="user-id">MSSV: ${escapeHtml(state.currentUser || '')}</span>
+        </div>
+        <div class="user-actions">
+          ${Object.keys(state.progress).length > 0 ? `<button class="mini-pill-btn" data-action="clear-progress">Xóa điểm</button>` : ''}
+          <button class="mini-pill-btn danger" data-action="logout">Đăng xuất</button>
+        </div>
+      </div>
+
       <header class="hero-header">
         <div>
           <div class="hero-eyebrow">GDQP-AN · 147 câu</div>
           <h1 class="hero-title">Ôn thi Trắc nghiệm</h1>
           <p class="hero-sub">7 bộ đề ngắn gọn · 21 câu mỗi quiz</p>
         </div>
-        ${Object.keys(state.progress).length > 0 ? `<button class="hero-reset" data-action="clear-progress">Xóa điểm</button>` : ''}
       </header>
 
       <div class="prefs-card" role="group" aria-label="Tùy chọn làm bài">
@@ -1718,17 +2104,71 @@ function renderResult() {
 const appEl = document.getElementById('app');
 
 function render() {
-  if (state.view === 'home') appEl.innerHTML = renderHome();
+  if (state.view === 'auth' || !state.currentUser) appEl.innerHTML = renderAuth();
+  else if (state.view === 'home') appEl.innerHTML = renderHome();
   else if (state.view === 'quiz') appEl.innerHTML = renderQuiz();
   else appEl.innerHTML = renderResult();
 }
+
+appEl.addEventListener('submit', (e) => {
+  if (e.target.id !== 'auth-form') return;
+  e.preventDefault();
+  const mssvInput = document.getElementById('auth-mssv');
+  const passInput = document.getElementById('auth-pass');
+  const rawMssv = (mssvInput ? mssvInput.value : '').trim();
+  const password = (passInput ? passInput.value : '').trim();
+
+  if (!rawMssv || rawMssv.length < 2) {
+    state.authError = 'Vui lòng nhập MSSV hợp lệ.';
+    render();
+    return;
+  }
+  if (!password) {
+    state.authError = 'Vui lòng nhập mật khẩu (mặc định là 1).';
+    render();
+    return;
+  }
+
+  const key = rawMssv.toUpperCase();
+  const accounts = loadAccounts();
+
+  if (state.authTab === 'register') {
+    if (accounts[key]) {
+      state.authError = `MSSV ${key} đã được đăng ký. Hãy chuyển sang tab Đăng nhập.`;
+      render();
+      return;
+    }
+    accounts[key] = { mssv: key, passHash: signInput(key + ':' + password), createdAt: Date.now() };
+    saveAccounts(accounts);
+    applyUserSession(key);
+  } else {
+    const acc = accounts[key];
+    if (!acc) {
+      state.authError = `MSSV ${key} chưa tồn tại. Hãy chuyển sang tab Đăng ký.`;
+      render();
+      return;
+    }
+    if (acc.passHash !== signInput(key + ':' + password)) {
+      state.authError = 'Sai mật khẩu (mật khẩu mặc định là 1).';
+      render();
+      return;
+    }
+    applyUserSession(key);
+  }
+});
 
 appEl.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
   const action = btn.dataset.action;
 
-  if (action === 'open-quiz') {
+  if (action === 'auth-tab') {
+    state.authTab = btn.dataset.tab;
+    state.authError = '';
+    render();
+  } else if (action === 'logout') {
+    logoutUser();
+  } else if (action === 'open-quiz') {
     startQuiz(Number(btn.dataset.id));
   } else if (action === 'toggle-shuffle-opt') {
     state.shuffleOptions = !state.shuffleOptions;
@@ -1747,8 +2187,9 @@ appEl.addEventListener('click', (e) => {
     saveState();
     render();
   } else if (action === 'clear-progress') {
-    if (confirm('Xóa toàn bộ điểm đã lưu của 7 quiz?')) {
+    if (confirm('Xóa toàn bộ điểm đã lưu của tài khoản này?')) {
       state.progress = {};
+      state.sessions = {};
       saveState();
       render();
     }
@@ -1796,7 +2237,7 @@ appEl.addEventListener('click', (e) => {
   } else if (action === 'finish-quiz') {
     finishQuiz();
   } else if (action === 'restart-quiz') {
-    startQuiz(state.activeQuizId);
+    startQuiz(state.activeQuizId, null, true);
   } else if (action === 'next-quiz') {
     if (state.activeQuizId < NUM_QUIZZES - 1) startQuiz(state.activeQuizId + 1);
   } else if (action === 'redemption') {
@@ -1807,7 +2248,7 @@ appEl.addEventListener('click', (e) => {
     );
     const quiz = QUIZZES[state.activeQuizId];
     const wrongItems = quiz.items.filter(it => wrongNums.has(it.globalNum));
-    if (wrongItems.length > 0) startQuiz(state.activeQuizId, wrongItems);
+    if (wrongItems.length > 0) startQuiz(state.activeQuizId, wrongItems, true);
   } else if (action === 'filter-review') {
     state.reviewFilter = btn.dataset.filter;
     render();
