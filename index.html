@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#F4F8FF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Ôn thi GDQP-AN — 7 Quiz</title>
@@ -12,13 +12,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --canvas: #F5F7FA;
+    --canvas: #F4F7FB;
     --surface: #FFFFFF;
     --surface-muted: #F1F5F9;
     --hairline: rgba(15, 23, 42, 0.07);
-    --hairline-strong: rgba(15, 23, 42, 0.13);
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
-    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.05);
 
     --ink: #0F172A;
     --ink-2: #475569;
@@ -31,14 +30,11 @@
     --ok: #10B981;
     --ok-soft: #ECFDF5;
     --ok-ink: #065F46;
-    --ok-ring: #34D399;
 
     --err: #EF4444;
     --err-soft: #FEF2F2;
     --err-ink: #991B1B;
-    --err-ring: #F87171;
 
-    --warn-soft: #FFF7ED;
     --warn-ink: #C2410C;
 
     --safe-top: env(safe-area-inset-top, 0px);
@@ -59,8 +55,9 @@
     font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    text-rendering: optimizeSpeed;
     min-height: 100dvh;
+    overscroll-behavior-y: none;
   }
 
   button {
@@ -71,9 +68,108 @@
     padding: 0;
     cursor: pointer;
     touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ========================================
+     STATIC ZERO-OVERHEAD 3D SOLDIER BACKDROP
+     (Painted once on its own GPU layer — 0% CPU/GPU loop cost)
+     ======================================== */
+  .bg-3d {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    contain: strict;
+    transform: translateZ(0);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(219, 234, 254, 0.72) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(220, 252, 231, 0.72) 0%, transparent 44%),
+      radial-gradient(circle at 20% 88%, rgba(254, 249, 195, 0.55) 0%, transparent 40%),
+      linear-gradient(160deg, #F4F8FF 0%, #F9FBFD 52%, #EFF7F2 100%);
+  }
+
+  .bg-cloud {
+    position: absolute;
+    opacity: 0.75;
+  }
+
+  .bg-cloud-1 {
+    top: 4%;
+    left: 4%;
+    width: 110px;
+  }
+
+  .bg-cloud-2 {
+    top: 12%;
+    right: 5%;
+    width: 88px;
+  }
+
+  .soldier-3d {
+    position: absolute;
+    right: max(12px, calc(50% - 480px));
+    bottom: -6px;
+    width: 240px;
+    height: auto;
+    opacity: 0.92;
+  }
+
+  @media (max-width: 860px) {
+    .soldier-3d {
+      right: -18px;
+      bottom: -10px;
+      width: 170px;
+      opacity: 0.24;
+    }
+    .bg-cloud-1 { width: 78px; opacity: 0.55; }
+    .bg-cloud-2 { width: 64px; opacity: 0.5; }
+  }
+
+  /* ========================================
+     GPU-ONLY MICRO-ANIMATIONS (120fps)
+     Only transform & opacity — zero layout thrash
+     ======================================== */
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translate3d(14px, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes popCheck {
+    0% { transform: scale3d(0.6, 0.6, 1); opacity: 0; }
+    70% { transform: scale3d(1.12, 1.12, 1); opacity: 1; }
+    100% { transform: scale3d(1, 1, 1); opacity: 1; }
+  }
+
+  @keyframes subtleShake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    25% { transform: translate3d(-4px, 0, 0); }
+    60% { transform: translate3d(3px, 0, 0); }
+  }
+
+  @keyframes sheetUp {
+    from { transform: translate3d(0, 28px, 0); opacity: 0; }
+    to { transform: translate3d(0, 0, 0); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   .app {
+    position: relative;
+    z-index: 1;
     max-width: 520px;
     margin: 0 auto;
     min-height: 100dvh;
@@ -88,7 +184,7 @@
     padding: calc(20px + var(--safe-top)) 16px calc(28px + var(--safe-bottom));
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   .hero-header {
@@ -139,11 +235,10 @@
   }
 
   .hero-reset:active {
-    background: var(--surface-muted);
+    background: var(--surface);
     color: var(--ink-2);
   }
 
-  /* Segmented Settings Strip */
   .prefs-card {
     background: var(--surface);
     border: 1px solid var(--hairline);
@@ -165,12 +260,12 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: transform 80ms ease;
+    transition: transform 80ms cubic-bezier(0.2, 0, 0, 1);
     white-space: nowrap;
   }
 
   .pref-btn:active {
-    transform: scale(0.97);
+    transform: scale3d(0.96, 0.96, 1);
   }
 
   .pref-btn[aria-pressed="true"] {
@@ -190,7 +285,6 @@
     background: var(--brand);
   }
 
-  /* 7-Quiz Bento Grid (All 7 visible at a glance on mobile!) */
   .quiz-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -208,19 +302,17 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
-    min-height: 112px;
-    transition: transform 80ms ease, border-color 120ms ease;
+    min-height: 110px;
+    transition: transform 90ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .quiz-tile:active {
-    transform: scale(0.975);
-    border-color: var(--brand);
+    transform: scale3d(0.97, 0.97, 1);
   }
 
-  /* Quiz 7 spans full width cleanly at the bottom of the 2-col grid */
   .quiz-tile.span-full {
     grid-column: 1 / -1;
-    min-height: 82px;
+    min-height: 80px;
     flex-direction: row;
     align-items: center;
     padding: 16px 18px;
@@ -280,26 +372,19 @@
     margin-top: 2px;
   }
 
-  .span-full-left {
+  .span-full-left, .span-full-right {
     display: flex;
     align-items: center;
-    gap: 12px;
-  }
-
-  .span-full-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
 
   /* ========================================
-     QUIZ SCREEN — CLEAN NATIVE MOBILE APP
+     QUIZ SCREEN — SILKY 120FPS MOBILE APP
      ======================================== */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--canvas);
     padding: calc(10px + var(--safe-top)) 14px 10px;
     display: flex;
     align-items: center;
@@ -319,11 +404,11 @@
     justify-content: center;
     color: var(--ink);
     flex-shrink: 0;
-    transition: transform 80ms ease;
+    transition: transform 80ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .top-btn:active {
-    transform: scale(0.94);
+    transform: scale3d(0.92, 0.92, 1);
   }
 
   .top-pill-center {
@@ -339,11 +424,11 @@
     font-size: 0.84rem;
     font-weight: 700;
     color: var(--ink);
-    transition: transform 80ms ease;
+    transition: transform 80ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .top-pill-center:active {
-    transform: scale(0.96);
+    transform: scale3d(0.96, 0.96, 1);
   }
 
   .top-pill-divider {
@@ -353,13 +438,8 @@
     background: var(--ink-3);
   }
 
-  .top-pill-pts {
-    color: var(--brand);
-  }
-
-  .top-pill-streak {
-    color: var(--warn-ink);
-  }
+  .top-pill-pts { color: var(--brand); }
+  .top-pill-streak { color: var(--warn-ink); }
 
   .top-actions {
     display: flex;
@@ -367,13 +447,13 @@
     gap: 6px;
   }
 
-  /* Main Quiz Stage */
   .quiz-stage {
     flex: 1;
     padding: 6px 14px 18px;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    animation: slideInRight 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .question-card {
@@ -417,7 +497,6 @@
     color: var(--ink);
   }
 
-  /* Crisp Mobile-First Option Cards */
   .options-stack {
     display: flex;
     flex-direction: column;
@@ -428,7 +507,7 @@
     width: 100%;
     text-align: left;
     min-height: 58px;
-    padding: 14px 14px;
+    padding: 14px;
     border-radius: 16px;
     background: var(--surface);
     border: 1.5px solid var(--hairline);
@@ -436,11 +515,11 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    transition: transform 80ms ease;
+    transition: transform 70ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms ease;
   }
 
   .opt-card:not(:disabled):active {
-    transform: scale(0.985);
+    transform: scale3d(0.98, 0.98, 1);
     border-color: var(--brand);
     background: var(--brand-soft);
   }
@@ -501,12 +580,14 @@
   .opt-card.correct .opt-check {
     display: flex;
     background: var(--ok);
+    animation: popCheck 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .opt-card.wrong {
     background: var(--err-soft);
     border-color: var(--err);
     box-shadow: none;
+    animation: subtleShake 220ms ease;
   }
 
   .opt-card.wrong .opt-key {
@@ -522,10 +603,11 @@
   .opt-card.wrong .opt-check {
     display: flex;
     background: var(--err);
+    animation: popCheck 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .opt-card.dimmed {
-    opacity: 0.42;
+    opacity: 0.4;
     box-shadow: none;
   }
 
@@ -576,7 +658,7 @@
     font-weight: 700;
     padding: 3px 9px;
     border-radius: 99px;
-    background: rgba(255, 255, 255, 0.85);
+    background: #FFFFFF;
   }
 
   .dock-row {
@@ -596,10 +678,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 80ms ease;
+    transition: transform 70ms cubic-bezier(0.2, 0, 0, 1);
   }
 
-  .dock-btn-ghost:active:not(:disabled) { transform: scale(0.96); }
+  .dock-btn-ghost:active:not(:disabled) { transform: scale3d(0.95, 0.95, 1); }
   .dock-btn-ghost:disabled { opacity: 0.35; }
 
   .dock-btn-primary {
@@ -614,15 +696,15 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: transform 80ms ease;
+    transition: transform 70ms cubic-bezier(0.2, 0, 0, 1);
   }
 
-  .dock-btn-primary:active { transform: scale(0.98); }
+  .dock-btn-primary:active { transform: scale3d(0.98, 0.98, 1); }
   .bottom-dock.is-correct .dock-btn-primary { background: var(--ok); }
   .bottom-dock.is-wrong .dock-btn-primary { background: var(--err); }
 
   /* ========================================
-     LIST MODE
+     LIST MODE (content-visibility for 120fps scroll)
      ======================================== */
   .list-wrap {
     padding: 6px 14px calc(32px + var(--safe-bottom));
@@ -640,6 +722,8 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    content-visibility: auto;
+    contain-intrinsic-size: 320px;
   }
 
   .list-block .q-stem { font-size: 0.98rem; }
@@ -685,9 +769,7 @@
     margin-bottom: 14px;
   }
 
-  .ring-svg {
-    transform: rotate(-90deg);
-  }
+  .ring-svg { transform: rotate(-90deg); }
 
   .ring-label {
     position: absolute;
@@ -736,11 +818,7 @@
     padding: 11px 8px;
   }
 
-  .metric-val {
-    font-size: 1.05rem;
-    font-weight: 800;
-  }
-
+  .metric-val { font-size: 1.05rem; font-weight: 800; }
   .metric-val.ok { color: var(--ok-ink); }
   .metric-val.err { color: var(--err-ink); }
   .metric-val.warn { color: var(--warn-ink); }
@@ -770,16 +848,15 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: transform 80ms ease;
+    transition: transform 70ms cubic-bezier(0.2, 0, 0, 1);
   }
 
-  .cta-btn:active { transform: scale(0.98); }
+  .cta-btn:active { transform: scale3d(0.98, 0.98, 1); }
   .cta-dark { background: var(--ink); color: #fff; }
   .cta-brand { background: var(--brand); color: #fff; }
   .cta-red { background: var(--err-soft); color: var(--err-ink); }
   .cta-soft { background: var(--surface-muted); color: var(--ink); }
 
-  /* Review List */
   .review-bar {
     display: flex;
     align-items: center;
@@ -787,11 +864,7 @@
     padding: 4px 2px 0;
   }
 
-  .review-heading {
-    margin: 0;
-    font-size: 0.96rem;
-    font-weight: 700;
-  }
+  .review-heading { margin: 0; font-size: 0.96rem; font-weight: 700; }
 
   .seg-tabs {
     background: var(--surface);
@@ -810,10 +883,7 @@
     border-radius: 99px;
   }
 
-  .seg-tab.active {
-    background: var(--ink);
-    color: #fff;
-  }
+  .seg-tab.active { background: var(--ink); color: #fff; }
 
   .review-stack {
     display: flex;
@@ -827,6 +897,8 @@
     border-radius: 16px;
     padding: 14px 15px;
     box-shadow: var(--shadow-sm);
+    content-visibility: auto;
+    contain-intrinsic-size: 160px;
   }
 
   .review-q-head {
@@ -836,11 +908,7 @@
     margin-bottom: 6px;
   }
 
-  .review-q-num {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--ink-3);
-  }
+  .review-q-num { font-size: 0.72rem; font-weight: 700; color: var(--ink-3); }
 
   .review-pill {
     font-size: 0.7rem;
@@ -852,12 +920,7 @@
   .review-pill.ok { background: var(--ok-soft); color: var(--ok-ink); }
   .review-pill.bad { background: var(--err-soft); color: var(--err-ink); }
 
-  .review-stem {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 10px;
-  }
+  .review-stem { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
 
   .review-ans-row {
     font-size: 0.84rem;
@@ -891,6 +954,7 @@
     padding: 12px 18px calc(22px + var(--safe-bottom));
     max-height: 75dvh;
     overflow-y: auto;
+    animation: sheetUp 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .sheet-handle {
@@ -908,10 +972,7 @@
     margin-bottom: 14px;
   }
 
-  .sheet-title {
-    font-size: 0.96rem;
-    font-weight: 700;
-  }
+  .sheet-title { font-size: 0.96rem; font-weight: 700; }
 
   .q-jump-grid {
     display: grid;
@@ -932,24 +993,117 @@
     justify-content: center;
   }
 
-  .q-jump-cell.current {
-    border-color: var(--brand);
-    background: var(--brand-soft);
-    color: var(--brand-ink);
-  }
-
-  .q-jump-cell.ok {
-    background: var(--ok-soft);
-    color: var(--ok-ink);
-  }
-
-  .q-jump-cell.bad {
-    background: var(--err-soft);
-    color: var(--err-ink);
-  }
+  .q-jump-cell.current { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); }
+  .q-jump-cell.ok { background: var(--ok-soft); color: var(--ok-ink); }
+  .q-jump-cell.bad { background: var(--err-soft); color: var(--err-ink); }
 </style>
 </head>
 <body>
+
+<!-- Static Zero-Overhead 3D Chú Bộ Đội Background (Painted once, 0% animation loop cost) -->
+<div class="bg-3d" aria-hidden="true">
+  <svg class="bg-cloud bg-cloud-1" viewBox="0 0 140 80" fill="none">
+    <defs>
+      <radialGradient id="cg1" cx="35%" cy="25%" r="75%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="72%" stop-color="#EAF2FF"/>
+        <stop offset="100%" stop-color="#D7E5FA"/>
+      </radialGradient>
+    </defs>
+    <path d="M35 64h72a20 20 0 0 0 3-39.8A28 28 0 0 0 56 18a22 22 0 0 0-21 46z" fill="url(#cg1)"/>
+  </svg>
+
+  <svg class="bg-cloud bg-cloud-2" viewBox="0 0 140 80" fill="none">
+    <defs>
+      <radialGradient id="cg2" cx="35%" cy="25%" r="75%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="75%" stop-color="#EAF7EF"/>
+        <stop offset="100%" stop-color="#D4EEDF"/>
+      </radialGradient>
+    </defs>
+    <path d="M35 64h72a20 20 0 0 0 3-39.8A28 28 0 0 0 56 18a22 22 0 0 0-21 46z" fill="url(#cg2)"/>
+  </svg>
+
+  <!-- 3D Clay-Shaded Vietnamese Soldier (Chú Bộ Đội) -->
+  <svg class="soldier-3d" viewBox="0 0 280 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="hd" cx="38%" cy="25%" r="70%">
+        <stop offset="0%" stop-color="#86C97E"/>
+        <stop offset="48%" stop-color="#4F9A53"/>
+        <stop offset="100%" stop-color="#2E6B36"/>
+      </radialGradient>
+      <linearGradient id="hb" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#69B565"/>
+        <stop offset="100%" stop-color="#2F6B37"/>
+      </linearGradient>
+      <radialGradient id="sk" cx="40%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#FFF0E3"/>
+        <stop offset="60%" stop-color="#FBD5B5"/>
+        <stop offset="100%" stop-color="#EAB48A"/>
+      </radialGradient>
+      <radialGradient id="uf" cx="35%" cy="22%" r="75%">
+        <stop offset="0%" stop-color="#76BA70"/>
+        <stop offset="55%" stop-color="#4C914F"/>
+        <stop offset="100%" stop-color="#2D6334"/>
+      </radialGradient>
+      <linearGradient id="gs" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF3A1"/>
+        <stop offset="50%" stop-color="#FACC15"/>
+        <stop offset="100%" stop-color="#D97706"/>
+      </linearGradient>
+      <radialGradient id="rb" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#F87171"/>
+        <stop offset="65%" stop-color="#DC2626"/>
+        <stop offset="100%" stop-color="#991B1B"/>
+      </radialGradient>
+      <radialGradient id="ck" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FB7185" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#0F172A" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <ellipse cx="140" cy="296" rx="90" ry="11" fill="url(#sh)"/>
+    <path d="M58 296C58 232 82 204 140 204C198 204 222 232 222 296H58Z" fill="url(#uf)"/>
+    <ellipse cx="114" cy="242" rx="34" ry="20" fill="#FFFFFF" fill-opacity="0.13"/>
+    <path d="M112 206L140 232L168 206L156 196H124L112 206Z" fill="#3A7A40"/>
+    <rect x="104" y="210" width="22" height="10" rx="4" transform="rotate(24 104 210)" fill="url(#rb)"/>
+    <rect x="155" y="219" width="22" height="10" rx="4" transform="rotate(-24 155 219)" fill="url(#rb)"/>
+    <circle cx="140" cy="248" r="4.5" fill="url(#gs)"/>
+    <circle cx="140" cy="272" r="4.5" fill="url(#gs)"/>
+    <rect x="164" y="246" width="32" height="24" rx="7" fill="#3E8244" fill-opacity="0.65"/>
+    <path d="M164 252C164 248.7 166.7 246 170 246H190C193.3 246 196 248.7 196 252V254L180 260L164 254V252Z" fill="#5DA65D"/>
+    <rect x="124" y="182" width="32" height="28" rx="14" fill="url(#sk)"/>
+    <circle cx="76" cy="144" r="15" fill="url(#sk)"/>
+    <circle cx="204" cy="144" r="15" fill="url(#sk)"/>
+    <rect x="82" y="84" width="116" height="114" rx="54" fill="url(#sk)"/>
+    <ellipse cx="122" cy="116" rx="22" ry="12" fill="#FFFFFF" fill-opacity="0.26"/>
+    <circle cx="116" cy="142" r="7.5" fill="#1E293B"/>
+    <circle cx="118.5" cy="139.5" r="2.6" fill="#FFFFFF"/>
+    <circle cx="164" cy="142" r="7.5" fill="#1E293B"/>
+    <circle cx="166.5" cy="139.5" r="2.6" fill="#FFFFFF"/>
+    <path d="M106 128C111 124 120 124 125 127" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M155 127C160 124 169 124 174 128" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="101" cy="156" r="14" fill="url(#ck)"/>
+    <circle cx="179" cy="156" r="14" fill="url(#ck)"/>
+    <path d="M126 164C132 172 148 172 154 164" stroke="#9A3412" stroke-width="4" stroke-linecap="round"/>
+    <path d="M74 106C74 60 102 34 140 34C178 34 206 60 206 106H74Z" fill="url(#hd)"/>
+    <ellipse cx="118" cy="60" rx="26" ry="12" transform="rotate(-18 118 60)" fill="#FFFFFF" fill-opacity="0.22"/>
+    <ellipse cx="140" cy="108" rx="84" ry="19" fill="url(#hb)"/>
+    <ellipse cx="140" cy="105" rx="76" ry="12" fill="#77C272" fill-opacity="0.45"/>
+    <circle cx="140" cy="76" r="17" fill="url(#rb)"/>
+    <circle cx="140" cy="76" r="14.5" stroke="#FDE047" stroke-width="1.6" stroke-opacity="0.7"/>
+    <path d="M140 65.5L142.9 72.4L150.3 73L144.6 77.8L146.4 85L140 81.1L133.6 85L135.4 77.8L129.7 73L137.1 72.4L140 65.5Z" fill="url(#gs)"/>
+    <g transform="translate(208, 178) rotate(-14)">
+      <rect x="0" y="0" width="32" height="44" rx="16" fill="url(#sk)"/>
+      <ellipse cx="12" cy="14" rx="6" ry="10" fill="#FFFFFF" fill-opacity="0.24"/>
+    </g>
+  </svg>
+</div>
+
 <div class="app" id="app"></div>
 
 <script>
@@ -976,14 +1130,22 @@ const QUIZZES = Array.from({ length: NUM_QUIZZES }, (_, idx) => {
   };
 });
 
-// Subtle Web Audio feedback
+// Pre-warm AudioContext on first user gesture so first answer tap has 0ms audio init latency
 let audioCtx = null;
+function initAudio() {
+  if (audioCtx) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  } catch (e) {}
+}
+window.addEventListener('pointerdown', initAudio, { once: true, passive: true });
+
 function playTone(isCorrect) {
   if (!state.soundOn) return;
   try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
+    initAudio();
+    if (!audioCtx) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
@@ -993,19 +1155,19 @@ function playTone(isCorrect) {
     if (isCorrect) {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(587.33, now);
-      osc.frequency.setValueAtTime(880, now + 0.065);
+      osc.frequency.setValueAtTime(880, now + 0.06);
       gain.gain.setValueAtTime(0.055, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
       osc.start(now);
-      osc.stop(now + 0.2);
+      osc.stop(now + 0.19);
     } else {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(220, now);
-      osc.frequency.linearRampToValueAtTime(165, now + 0.13);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.12);
       gain.gain.setValueAtTime(0.055, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
       osc.start(now);
-      osc.stop(now + 0.17);
+      osc.stop(now + 0.16);
     }
   } catch (e) {}
 }
@@ -1018,16 +1180,24 @@ function loadSaved() {
   return { shuffleOptions: true, shuffleQuestions: false, autoNext: true, soundOn: true, progress: {} };
 }
 
+let saveScheduled = false;
 function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      shuffleOptions: state.shuffleOptions,
-      shuffleQuestions: state.shuffleQuestions,
-      autoNext: state.autoNext,
-      soundOn: state.soundOn,
-      progress: state.progress
-    }));
-  } catch (e) {}
+  if (saveScheduled) return;
+  saveScheduled = true;
+  const run = () => {
+    saveScheduled = false;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        shuffleOptions: state.shuffleOptions,
+        shuffleQuestions: state.shuffleQuestions,
+        autoNext: state.autoNext,
+        soundOn: state.soundOn,
+        progress: state.progress
+      }));
+    } catch (e) {}
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 500 });
+  else setTimeout(run, 0);
 }
 
 const saved = loadSaved();
@@ -1132,7 +1302,7 @@ function updateQuizProgress() {
 const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 const CROSS_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
-// Zero-lag surgical DOM update when picking an option
+// Ultra-low-latency answer handler (0ms visual update, deferred localStorage write)
 function selectOption(itemIdx, optIdx, cardEl) {
   const item = state.sessionItems[itemIdx];
   if (item.chosenIdx !== null) return;
@@ -1150,14 +1320,13 @@ function selectOption(itemIdx, optIdx, cardEl) {
     state.lastEarned = 0;
   }
 
-  playTone(isCorrect);
-  updateQuizProgress();
-
+  // Immediate DOM paint first before audio & storage
   const scope = cardEl || appEl;
   const btns = scope.querySelectorAll(`.opt-card[data-item="${itemIdx}"]`);
   const correctIdx = item.options.findIndex(o => o.isCorrect);
 
-  btns.forEach((b, oi) => {
+  for (let oi = 0; oi < btns.length; oi++) {
+    const b = btns[oi];
     b.disabled = true;
     const iconEl = b.querySelector('.opt-check');
     if (oi === correctIdx) {
@@ -1169,7 +1338,7 @@ function selectOption(itemIdx, optIdx, cardEl) {
     } else {
       b.classList.add('dimmed');
     }
-  });
+  }
 
   const { total, correct } = getSessionStats();
   const pillPts = document.getElementById('pill-pts');
@@ -1200,7 +1369,7 @@ function selectOption(itemIdx, optIdx, cardEl) {
     }
 
     if (state.autoNext) {
-      const delay = isCorrect ? 850 : 1400;
+      const delay = isCorrect ? 680 : 1250;
       autoTimer = setTimeout(() => {
         if (state.view !== 'quiz' || state.mode !== 'single' || state.sheetOpen) return;
         if (state.currentIdx < total - 1) {
@@ -1213,6 +1382,9 @@ function selectOption(itemIdx, optIdx, cardEl) {
       }, delay);
     }
   }
+
+  playTone(isCorrect);
+  updateQuizProgress();
 }
 
 function finishQuiz() {
