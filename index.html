@@ -1762,12 +1762,8 @@ function renderAuth() {
             <label class="field-label" for="auth-mssv">Tài khoản (MSSV)</label>
             <input class="field-input" id="auth-mssv" name="mssv" type="text" placeholder="Nhập MSSV (VD: SE180123)" autocomplete="username" autocapitalize="characters" required />
           </div>
-          <div class="field-group">
-            <label class="field-label" for="auth-pass">Mật khẩu (mặc định là 1)</label>
-            <input class="field-input" id="auth-pass" name="password" type="password" value="1" placeholder="Mặc định: 1" autocomplete="${isReg ? 'new-password' : 'current-password'}" required />
-          </div>
           <button type="submit" class="cta-btn cta-brand" style="margin-top:6px">
-            ${isReg ? 'Tạo tài khoản & Bắt đầu →' : 'Đăng nhập →'}
+            ${isReg ? 'Đăng ký & Bắt đầu →' : 'Vào ôn thi ngay →'}
           </button>
         </form>
 
@@ -2114,17 +2110,10 @@ appEl.addEventListener('submit', (e) => {
   if (e.target.id !== 'auth-form') return;
   e.preventDefault();
   const mssvInput = document.getElementById('auth-mssv');
-  const passInput = document.getElementById('auth-pass');
   const rawMssv = (mssvInput ? mssvInput.value : '').trim();
-  const password = (passInput ? passInput.value : '').trim();
 
   if (!rawMssv || rawMssv.length < 2) {
     state.authError = 'Vui lòng nhập MSSV hợp lệ.';
-    render();
-    return;
-  }
-  if (!password) {
-    state.authError = 'Vui lòng nhập mật khẩu (mặc định là 1).';
     render();
     return;
   }
@@ -2138,20 +2127,13 @@ appEl.addEventListener('submit', (e) => {
       render();
       return;
     }
-    accounts[key] = { mssv: key, passHash: signInput(key + ':' + password), createdAt: Date.now() };
+    accounts[key] = { mssv: key, passHash: signInput(key + ':1'), createdAt: Date.now() };
     saveAccounts(accounts);
     applyUserSession(key);
   } else {
-    const acc = accounts[key];
-    if (!acc) {
-      state.authError = `MSSV ${key} chưa tồn tại. Hãy chuyển sang tab Đăng ký.`;
-      render();
-      return;
-    }
-    if (acc.passHash !== signInput(key + ':' + password)) {
-      state.authError = 'Sai mật khẩu (mật khẩu mặc định là 1).';
-      render();
-      return;
+    if (!accounts[key]) {
+      accounts[key] = { mssv: key, passHash: signInput(key + ':1'), createdAt: Date.now() };
+      saveAccounts(accounts);
     }
     applyUserSession(key);
   }
