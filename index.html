@@ -1475,12 +1475,15 @@ function saveState() {
 }
 
 const initialJwt = verifyJwt(getJwtCookie());
-const initialUser = initialJwt ? initialJwt.sub : null;
+const initialAccounts = loadAccounts();
+const initialUser = (initialJwt && initialAccounts[initialJwt.sub]) ? initialJwt.sub : null;
+if (initialJwt && !initialUser) clearJwtCookie();
 const initialData = initialUser ? loadUserData(initialUser) : { shuffleOptions: true, shuffleQuestions: false, autoNext: true, soundOn: true, progress: {}, sessions: {} };
 
 const state = {
   currentUser: initialUser,
   authTab: 'login', // 'login' | 'register'
+  authInput: '',
   authError: '',
   view: initialUser ? 'home' : 'auth',
   shuffleOptions: initialData.shuffleOptions !== false,
@@ -1502,9 +1505,32 @@ const state = {
   sheetOpen: false
 };
 
+function validateMssv(raw) {
+  const trimmed = String(raw || '').trim();
+  if (!trimmed) {
+    return { ok: false, error: 'Vui lòng nhập MSSV.' };
+  }
+  const key = trimmed.toUpperCase();
+  if (!/^[A-Z0-9]+$/.test(key)) {
+    return { ok: false, error: 'MSSV chỉ gồm chữ không dấu và số, không chứa khoảng trắng hay ký tự đặc biệt.' };
+  }
+  if (key.length < 6 || key.length > 12) {
+    return { ok: false, error: 'MSSV phải có từ 6 đến 12 ký tự.' };
+  }
+  const digitCount = (key.match(/[0-9]/g) || []).length;
+  if (digitCount < 4) {
+    return { ok: false, error: 'MSSV phải chứa ít nhất 4 chữ số.' };
+  }
+  if (/^(.)\1+$/.test(key)) {
+    return { ok: false, error: 'MSSV không hợp lệ.' };
+  }
+  return { ok: true, key };
+}
+
 function applyUserSession(mssv) {
   const data = loadUserData(mssv);
   state.currentUser = mssv;
+  state.authInput = '';
   state.authError = '';
   state.shuffleOptions = data.shuffleOptions !== false;
   state.shuffleQuestions = Boolean(data.shuffleQuestions);
@@ -1524,6 +1550,7 @@ function logoutUser() {
   state.currentUser = null;
   state.activeQuizId = null;
   state.authTab = 'login';
+  state.authInput = '';
   state.authError = '';
   state.view = 'auth';
   render();
@@ -1755,10 +1782,10 @@ function renderAuth() {
 
         ${state.authError ? `<div class="auth-error">${escapeHtml(state.authError)}</div>` : ''}
 
-        <form id="auth-form" autocomplete="on">
+        <form id="auth-form" autocomplete="on" novalidate>
           <div class="field-group">
             <label class="field-label" for="auth-mssv">Tài khoản (MSSV)</label>
-            <input class="field-input" id="auth-mssv" name="mssv" type="text" placeholder="Nhập MSSV" autocomplete="username" autocapitalize="characters" required />
+            <input class="field-input" id="auth-mssv" name="mssv" type="text" value="${escapeHtml(state.authInput)}" placeholder="Nhập MSSV" maxlength="12" autocomplete="username" autocapitalize="characters" spellcheck="false" />
           </div>
           <button type="submit" class="cta-btn cta-brand" style="margin-top:6px">
             ${isReg ? 'Đăng ký & Bắt đầu →' : 'Vào ôn thi ngay →'}
@@ -2106,20 +2133,24 @@ appEl.addEventListener('submit', (e) => {
   if (e.target.id !== 'auth-form') return;
   e.preventDefault();
   const mssvInput = document.getElementById('auth-mssv');
-  const rawMssv = (mssvInput ? mssvInput.value : '').trim();
+  const rawMssv = mssvInput ? mssvInput.value : '';
+  state.authInput = rawMssv;
 
-  if (!rawMssv || rawMssv.length < 2) {
-    state.authError = 'Vui lòng nhập MSSV hợp lệ.';
+  const check = validateMssv(rawMssv);
+  if (!check.ok) {
+    state.authError = check.error;
     render();
+    const inp = document.getElementById('auth-mssv');
+    if (inp) inp.focus();
     return;
   }
 
-  const key = rawMssv.toUpperCase();
+  const key = check.key;
   const accounts = loadAccounts();
 
   if (state.authTab === 'register') {
     if (accounts[key]) {
-      state.authError = `MSSV ${key} đã được đăng ký. Hãy chuyển sang tab Đăng nhập.`;
+      state.authError = `MSSV ${key} đã được đăng ký. Vui lòng chuyển sang tab Đăng nhập.`;
       render();
       return;
     }
@@ -2128,8 +2159,9 @@ appEl.addEventListener('submit', (e) => {
     applyUserSession(key);
   } else {
     if (!accounts[key]) {
-      accounts[key] = { mssv: key, passHash: signInput(key + ':1'), createdAt: Date.now() };
-      saveAccounts(accounts);
+      state.authError = `MSSV ${key} chưa được đăng ký. Vui lòng chuyển sang tab Đăng ký trước.`;
+      render();
+      return;
     }
     applyUserSession(key);
   }
