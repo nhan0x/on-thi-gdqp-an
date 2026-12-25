@@ -144,15 +144,8 @@
   }
 
   @keyframes popCheck {
-    0% { transform: scale3d(0.6, 0.6, 1); opacity: 0; }
-    70% { transform: scale3d(1.12, 1.12, 1); opacity: 1; }
+    0% { transform: scale3d(0.75, 0.75, 1); opacity: 0; }
     100% { transform: scale3d(1, 1, 1); opacity: 1; }
-  }
-
-  @keyframes subtleShake {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    25% { transform: translate3d(-4px, 0, 0); }
-    60% { transform: translate3d(3px, 0, 0); }
   }
 
   @keyframes sheetUp {
@@ -554,11 +547,13 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     color: #fff;
+    opacity: 0;
+    visibility: hidden;
   }
 
   .opt-card.correct {
@@ -574,20 +569,19 @@
 
   .opt-card.correct .opt-label {
     color: var(--ok-ink);
-    font-weight: 600;
   }
 
   .opt-card.correct .opt-check {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
     background: var(--ok);
-    animation: popCheck 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: popCheck 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .opt-card.wrong {
     background: var(--err-soft);
     border-color: var(--err);
     box-shadow: none;
-    animation: subtleShake 220ms ease;
   }
 
   .opt-card.wrong .opt-key {
@@ -597,13 +591,13 @@
 
   .opt-card.wrong .opt-label {
     color: var(--err-ink);
-    font-weight: 600;
   }
 
   .opt-card.wrong .opt-check {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
     background: var(--err);
-    animation: popCheck 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: popCheck 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .opt-card.dimmed {
@@ -635,21 +629,26 @@
   }
 
   .dock-feedback {
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 0.88rem;
+    height: 22px;
+    font-size: 0.86rem;
     font-weight: 700;
+    opacity: 0;
+    visibility: hidden;
   }
 
   .bottom-dock.is-correct .dock-feedback {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
     color: var(--ok-ink);
   }
 
   .bottom-dock.is-wrong .dock-feedback {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
     color: var(--err-ink);
   }
 
