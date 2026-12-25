@@ -1745,7 +1745,6 @@ function renderAuth() {
     <main class="auth-wrap">
       <section class="auth-card">
         <div class="auth-head">
-          <div class="hero-eyebrow" style="margin-bottom:6px">GDQP-AN · 147 câu</div>
           <h1 class="auth-title">${isReg ? 'Đăng ký tài khoản' : 'Đăng nhập ôn thi'}</h1>
           <p class="auth-sub">Lưu tiến độ làm bài riêng cho từng MSSV</p>
         </div>
@@ -1760,7 +1759,7 @@ function renderAuth() {
         <form id="auth-form" autocomplete="on">
           <div class="field-group">
             <label class="field-label" for="auth-mssv">Tài khoản (MSSV)</label>
-            <input class="field-input" id="auth-mssv" name="mssv" type="text" placeholder="Nhập MSSV (VD: SE180123)" autocomplete="username" autocapitalize="characters" required />
+            <input class="field-input" id="auth-mssv" name="mssv" type="text" placeholder="Nhập MSSV" autocomplete="username" autocapitalize="characters" required />
           </div>
           <button type="submit" class="cta-btn cta-brand" style="margin-top:6px">
             ${isReg ? 'Đăng ký & Bắt đầu →' : 'Vào ôn thi ngay →'}
