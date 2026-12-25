@@ -73,7 +73,7 @@
   }
 
   /* ========================================
-     STATIC ZERO-OVERHEAD 3D SOLDIER BACKDROP
+     STATIC ZERO-OVERHEAD 3D VIETNAM BACKDROP
      (Painted once on its own GPU layer — 0% CPU/GPU loop cost)
      ======================================== */
   .bg-3d {
@@ -85,47 +85,85 @@
     contain: strict;
     transform: translateZ(0);
     background:
-      radial-gradient(circle at 12% 10%, rgba(219, 234, 254, 0.72) 0%, transparent 42%),
-      radial-gradient(circle at 88% 18%, rgba(220, 252, 231, 0.72) 0%, transparent 44%),
-      radial-gradient(circle at 20% 88%, rgba(254, 249, 195, 0.55) 0%, transparent 40%),
-      linear-gradient(160deg, #F4F8FF 0%, #F9FBFD 52%, #EFF7F2 100%);
+      radial-gradient(circle at 14% 12%, rgba(254, 243, 199, 0.55) 0%, transparent 40%),
+      radial-gradient(circle at 86% 16%, rgba(220, 252, 231, 0.68) 0%, transparent 44%),
+      radial-gradient(circle at 50% 0%, rgba(219, 234, 254, 0.52) 0%, transparent 48%),
+      linear-gradient(165deg, #F6F9FF 0%, #FFFFFF 50%, #EFF7F1 100%);
+  }
+
+  .bg-dongson {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    width: 640px;
+    height: 640px;
+    transform: translateX(-50%);
+    opacity: 0.055;
+  }
+
+  .bg-hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 190px;
+    opacity: 0.55;
   }
 
   .bg-cloud {
     position: absolute;
-    opacity: 0.75;
+    opacity: 0.82;
   }
 
-  .bg-cloud-1 {
-    top: 4%;
-    left: 4%;
-    width: 110px;
-  }
+  .bg-cloud-1 { top: 5%; left: 5%; width: 120px; }
+  .bg-cloud-2 { top: 11%; right: 6%; width: 96px; }
 
-  .bg-cloud-2 {
-    top: 12%;
-    right: 5%;
-    width: 88px;
-  }
-
-  .soldier-3d {
+  .bg-star {
     position: absolute;
-    right: max(12px, calc(50% - 480px));
-    bottom: -6px;
-    width: 240px;
+    opacity: 0.85;
+  }
+
+  .bg-star-1 { top: 22%; left: 11%; width: 34px; }
+  .bg-star-2 { top: 28%; right: 12%; width: 28px; }
+
+  .vn-flag-3d {
+    position: absolute;
+    left: max(18px, calc(50% - 500px));
+    bottom: 14px;
+    width: 185px;
     height: auto;
     opacity: 0.92;
   }
 
-  @media (max-width: 860px) {
-    .soldier-3d {
-      right: -18px;
-      bottom: -10px;
-      width: 170px;
-      opacity: 0.24;
-    }
-    .bg-cloud-1 { width: 78px; opacity: 0.55; }
-    .bg-cloud-2 { width: 64px; opacity: 0.5; }
+  .vn-lotus-3d {
+    position: absolute;
+    left: max(140px, calc(50% - 370px));
+    bottom: 10px;
+    width: 86px;
+    height: auto;
+    opacity: 0.9;
+  }
+
+  .soldier-3d {
+    position: absolute;
+    right: max(16px, calc(50% - 500px));
+    bottom: -4px;
+    width: 248px;
+    height: auto;
+    opacity: 0.95;
+  }
+
+  @media (max-width: 900px) {
+    .bg-dongson { width: 420px; height: 420px; top: -80px; opacity: 0.045; }
+    .bg-hills { height: 110px; opacity: 0.35; }
+    .bg-cloud-1 { width: 76px; opacity: 0.5; }
+    .bg-cloud-2 { width: 64px; opacity: 0.45; }
+    .bg-star-1 { top: 18%; left: 4%; width: 22px; opacity: 0.45; }
+    .bg-star-2 { top: 22%; right: 5%; width: 18px; opacity: 0.4; }
+    .vn-flag-3d { left: -12px; bottom: 8px; width: 110px; opacity: 0.24; }
+    .vn-lotus-3d { left: 68px; bottom: 6px; width: 52px; opacity: 0.24; }
+    .soldier-3d { right: -16px; bottom: -8px; width: 158px; opacity: 0.26; }
   }
 
   /* ========================================
@@ -1179,8 +1217,44 @@
 </head>
 <body>
 
-<!-- Static Zero-Overhead 3D Chú Bộ Đội Background (Painted once, 0% animation loop cost) -->
+<!-- Static Zero-Overhead 3D Vietnam Background (Painted once, 0% animation loop cost) -->
 <div class="bg-3d" aria-hidden="true">
+  <!-- Subtle Đông Sơn Bronze Drum Sunburst Watermark -->
+  <svg class="bg-dongson" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="186" stroke="#B45309" stroke-width="3" stroke-dasharray="6 8"/>
+    <circle cx="200" cy="200" r="158" stroke="#B45309" stroke-width="2"/>
+    <circle cx="200" cy="200" r="126" stroke="#B45309" stroke-width="2" stroke-dasharray="10 6"/>
+    <circle cx="200" cy="200" r="88" stroke="#B45309" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="34" fill="#D97706"/>
+    <g fill="#D97706">
+      <polygon points="200,82 210,164 190,164"/>
+      <polygon points="200,318 210,236 190,236"/>
+      <polygon points="82,200 164,190 164,210"/>
+      <polygon points="318,200 236,190 236,210"/>
+      <polygon points="116,116 178,166 166,178"/>
+      <polygon points="284,284 222,234 234,222"/>
+      <polygon points="284,116 234,178 222,166"/>
+      <polygon points="116,284 166,222 178,234"/>
+    </g>
+  </svg>
+
+  <!-- Soft 3D Non Nước Việt Nam (Limestone Hills Horizon) -->
+  <svg class="bg-hills" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D1FAE5" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0.2"/>
+      </linearGradient>
+      <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#BBF7D0" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#86EFAC" stop-opacity="0.25"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 130C120 70 240 60 360 115C480 170 610 85 760 95C910 105 1040 50 1190 95C1310 130 1380 105 1440 90V200H0V130Z" fill="url(#hillBack)"/>
+    <path d="M0 155C160 110 290 135 440 145C620 158 760 110 940 138C1120 166 1280 112 1440 130V200H0V155Z" fill="url(#hillFront)"/>
+  </svg>
+
+  <!-- 3D Clay Clouds -->
   <svg class="bg-cloud bg-cloud-1" viewBox="0 0 140 80" fill="none">
     <defs>
       <radialGradient id="cg1" cx="35%" cy="25%" r="75%">
@@ -1203,28 +1277,106 @@
     <path d="M35 64h72a20 20 0 0 0 3-39.8A28 28 0 0 0 56 18a22 22 0 0 0-21 46z" fill="url(#cg2)"/>
   </svg>
 
-  <!-- 3D Clay-Shaded Vietnamese Soldier (Chú Bộ Đội) -->
+  <!-- Floating 3D Golden Stars -->
+  <svg class="bg-star bg-star-1" viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="st1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FEF08A"/>
+        <stop offset="55%" stop-color="#FACC15"/>
+        <stop offset="100%" stop-color="#D97706"/>
+      </linearGradient>
+    </defs>
+    <path d="M20 4L24.5 14.2L35.5 15.2L27.1 22.4L29.6 33.2L20 27.5L10.4 33.2L12.9 22.4L4.5 15.2L15.5 14.2L20 4Z" fill="url(#st1)"/>
+  </svg>
+
+  <svg class="bg-star bg-star-2" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4L24.5 14.2L35.5 15.2L27.1 22.4L29.6 33.2L20 27.5L10.4 33.2L12.9 22.4L4.5 15.2L15.5 14.2L20 4Z" fill="url(#st1)"/>
+  </svg>
+
+  <!-- 3D Vietnamese Flag (Cờ Đỏ Sao Vàng) on Bottom-Left -->
+  <svg class="vn-flag-3d" viewBox="0 0 210 220" fill="none">
+    <defs>
+      <linearGradient id="poleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F1F5F9"/>
+        <stop offset="45%" stop-color="#CBD5E1"/>
+        <stop offset="100%" stop-color="#64748B"/>
+      </linearGradient>
+      <linearGradient id="flagRed" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#EF4444"/>
+        <stop offset="48%" stop-color="#DC2626"/>
+        <stop offset="72%" stop-color="#B91C1C"/>
+        <stop offset="100%" stop-color="#DC2626"/>
+      </linearGradient>
+      <radialGradient id="flagShadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#0F172A" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="44" cy="208" rx="34" ry="7" fill="url(#flagShadow)"/>
+    <!-- Flagpole & Golden Finial -->
+    <rect x="38" y="24" width="9" height="184" rx="4.5" fill="url(#poleGrad)"/>
+    <circle cx="42.5" cy="18" r="9" fill="url(#st1)"/>
+    <ellipse cx="39.5" cy="15" rx="3" ry="2" fill="#FFFFFF" fill-opacity="0.5"/>
+    <!-- Waving 3D Flag Cloth -->
+    <path d="M47 34C78 24 114 48 150 38C168 33 182 31 192 34V116C180 113 166 116 148 121C112 131 78 107 47 117V34Z" fill="url(#flagRed)"/>
+    <!-- Soft 3D Cloth Wave Highlight -->
+    <path d="M74 34C96 36 114 46 130 43V121C112 123 94 112 74 113V34Z" fill="#FFFFFF" fill-opacity="0.10"/>
+    <!-- Gold 5-Pointed Star -->
+    <path d="M118 57L123.2 70.4L137.5 71.2L126.3 80.2L129.9 94.1L118 86.2L106.1 94.1L109.7 80.2L98.5 71.2L112.8 70.4L118 57Z" fill="url(#st1)"/>
+  </svg>
+
+  <!-- 3D Vietnamese Pink Lotus (Hoa Sen) -->
+  <svg class="vn-lotus-3d" viewBox="0 0 110 80" fill="none">
+    <defs>
+      <radialGradient id="petalFront" cx="40%" cy="25%" r="75%">
+        <stop offset="0%" stop-color="#FFE4EC"/>
+        <stop offset="55%" stop-color="#F9A8D4"/>
+        <stop offset="100%" stop-color="#EC4899"/>
+      </radialGradient>
+      <radialGradient id="petalBack" cx="40%" cy="25%" r="75%">
+        <stop offset="0%" stop-color="#FBCFE8"/>
+        <stop offset="100%" stop-color="#DB2777"/>
+      </radialGradient>
+      <radialGradient id="lotusLeaf" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="#86EFAC"/>
+        <stop offset="100%" stop-color="#16A34A"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="55" cy="68" rx="46" ry="10" fill="url(#lotusLeaf)"/>
+    <path d="M55 18C42 30 38 48 55 62C72 48 68 30 55 18Z" fill="url(#petalFront)"/>
+    <path d="M32 28C22 42 28 58 52 63C44 46 44 34 32 28Z" fill="url(#petalBack)"/>
+    <path d="M78 28C88 42 82 58 58 63C66 46 66 34 78 28Z" fill="url(#petalBack)"/>
+    <path d="M18 46C16 58 30 66 50 66C36 58 28 50 18 46Z" fill="url(#petalFront)"/>
+    <path d="M92 46C94 58 80 66 60 66C74 58 82 50 92 46Z" fill="url(#petalFront)"/>
+    <ellipse cx="55" cy="61" rx="10" ry="5" fill="url(#st1)"/>
+  </svg>
+
+  <!-- 3D Clay-Shaded Vietnamese Soldier (Chú Bộ Đội — Proper Connected Salute!) -->
   <svg class="soldier-3d" viewBox="0 0 280 310" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <radialGradient id="hd" cx="38%" cy="25%" r="70%">
-        <stop offset="0%" stop-color="#86C97E"/>
-        <stop offset="48%" stop-color="#4F9A53"/>
-        <stop offset="100%" stop-color="#2E6B36"/>
+      <radialGradient id="hd" cx="36%" cy="24%" r="72%">
+        <stop offset="0%" stop-color="#88CC7F"/>
+        <stop offset="48%" stop-color="#4D9952"/>
+        <stop offset="100%" stop-color="#295F31"/>
       </radialGradient>
       <linearGradient id="hb" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#69B565"/>
-        <stop offset="100%" stop-color="#2F6B37"/>
+        <stop offset="0%" stop-color="#6BB867"/>
+        <stop offset="100%" stop-color="#2C6534"/>
       </linearGradient>
-      <radialGradient id="sk" cx="40%" cy="32%" r="68%">
-        <stop offset="0%" stop-color="#FFF0E3"/>
-        <stop offset="60%" stop-color="#FBD5B5"/>
-        <stop offset="100%" stop-color="#EAB48A"/>
+      <radialGradient id="sk" cx="38%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#FFF2E6"/>
+        <stop offset="58%" stop-color="#FBD5B5"/>
+        <stop offset="100%" stop-color="#E7AE84"/>
       </radialGradient>
-      <radialGradient id="uf" cx="35%" cy="22%" r="75%">
-        <stop offset="0%" stop-color="#76BA70"/>
-        <stop offset="55%" stop-color="#4C914F"/>
-        <stop offset="100%" stop-color="#2D6334"/>
+      <radialGradient id="uf" cx="35%" cy="22%" r="76%">
+        <stop offset="0%" stop-color="#74B96E"/>
+        <stop offset="55%" stop-color="#488D4C"/>
+        <stop offset="100%" stop-color="#2A5E31"/>
       </radialGradient>
+      <linearGradient id="slv" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6EB368"/>
+        <stop offset="100%" stop-color="#35703B"/>
+      </linearGradient>
       <linearGradient id="gs" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#FFF3A1"/>
         <stop offset="50%" stop-color="#FACC15"/>
@@ -1236,50 +1388,90 @@
         <stop offset="100%" stop-color="#991B1B"/>
       </radialGradient>
       <radialGradient id="ck" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#FB7185" stop-opacity="0.42"/>
+        <stop offset="0%" stop-color="#FB7185" stop-opacity="0.40"/>
         <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="sh" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#0F172A" stop-opacity="0.14"/>
+        <stop offset="0%" stop-color="#0F172A" stop-opacity="0.16"/>
         <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
       </radialGradient>
     </defs>
 
-    <ellipse cx="140" cy="296" rx="90" ry="11" fill="url(#sh)"/>
-    <path d="M58 296C58 232 82 204 140 204C198 204 222 232 222 296H58Z" fill="url(#uf)"/>
-    <ellipse cx="114" cy="242" rx="34" ry="20" fill="#FFFFFF" fill-opacity="0.13"/>
-    <path d="M112 206L140 232L168 206L156 196H124L112 206Z" fill="#3A7A40"/>
-    <rect x="104" y="210" width="22" height="10" rx="4" transform="rotate(24 104 210)" fill="url(#rb)"/>
-    <rect x="155" y="219" width="22" height="10" rx="4" transform="rotate(-24 155 219)" fill="url(#rb)"/>
-    <circle cx="140" cy="248" r="4.5" fill="url(#gs)"/>
-    <circle cx="140" cy="272" r="4.5" fill="url(#gs)"/>
-    <rect x="164" y="246" width="32" height="24" rx="7" fill="#3E8244" fill-opacity="0.65"/>
-    <path d="M164 252C164 248.7 166.7 246 170 246H190C193.3 246 196 248.7 196 252V254L180 260L164 254V252Z" fill="#5DA65D"/>
-    <rect x="124" y="182" width="32" height="28" rx="14" fill="url(#sk)"/>
-    <circle cx="76" cy="144" r="15" fill="url(#sk)"/>
-    <circle cx="204" cy="144" r="15" fill="url(#sk)"/>
-    <rect x="82" y="84" width="116" height="114" rx="54" fill="url(#sk)"/>
-    <ellipse cx="122" cy="116" rx="22" ry="12" fill="#FFFFFF" fill-opacity="0.26"/>
-    <circle cx="116" cy="142" r="7.5" fill="#1E293B"/>
-    <circle cx="118.5" cy="139.5" r="2.6" fill="#FFFFFF"/>
-    <circle cx="164" cy="142" r="7.5" fill="#1E293B"/>
-    <circle cx="166.5" cy="139.5" r="2.6" fill="#FFFFFF"/>
-    <path d="M106 128C111 124 120 124 125 127" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M155 127C160 124 169 124 174 128" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
-    <circle cx="101" cy="156" r="14" fill="url(#ck)"/>
-    <circle cx="179" cy="156" r="14" fill="url(#ck)"/>
-    <path d="M126 164C132 172 148 172 154 164" stroke="#9A3412" stroke-width="4" stroke-linecap="round"/>
-    <path d="M74 106C74 60 102 34 140 34C178 34 206 60 206 106H74Z" fill="url(#hd)"/>
-    <ellipse cx="118" cy="60" rx="26" ry="12" transform="rotate(-18 118 60)" fill="#FFFFFF" fill-opacity="0.22"/>
-    <ellipse cx="140" cy="108" rx="84" ry="19" fill="url(#hb)"/>
-    <ellipse cx="140" cy="105" rx="76" ry="12" fill="#77C272" fill-opacity="0.45"/>
-    <circle cx="140" cy="76" r="17" fill="url(#rb)"/>
-    <circle cx="140" cy="76" r="14.5" stroke="#FDE047" stroke-width="1.6" stroke-opacity="0.7"/>
-    <path d="M140 65.5L142.9 72.4L150.3 73L144.6 77.8L146.4 85L140 81.1L133.6 85L135.4 77.8L129.7 73L137.1 72.4L140 65.5Z" fill="url(#gs)"/>
-    <g transform="translate(208, 178) rotate(-14)">
-      <rect x="0" y="0" width="32" height="44" rx="16" fill="url(#sk)"/>
-      <ellipse cx="12" cy="14" rx="6" ry="10" fill="#FFFFFF" fill-opacity="0.24"/>
-    </g>
+    <!-- Ground Shadow -->
+    <ellipse cx="140" cy="298" rx="92" ry="11" fill="url(#sh)"/>
+
+    <!-- Left Arm (Connected cleanly to left shoulder, resting straight at side) -->
+    <path d="M84 214C62 222 52 248 54 294H86L92 240L84 214Z" fill="url(#slv)"/>
+
+    <!-- Main Torso / Military Uniform -->
+    <path d="M74 298C74 234 92 204 140 204C188 204 206 234 206 298H74Z" fill="url(#uf)"/>
+    <ellipse cx="122" cy="242" rx="28" ry="18" fill="#FFFFFF" fill-opacity="0.12"/>
+
+    <!-- Shoulder Epaulettes (Cầu vai đỏ sao vàng) -->
+    <rect x="78" y="204" width="30" height="10" rx="5" transform="rotate(-16 78 204)" fill="url(#rb)"/>
+    <circle cx="92" cy="205" r="2.5" fill="url(#gs)"/>
+    <rect x="172" y="196" width="30" height="10" rx="5" transform="rotate(16 172 196)" fill="url(#rb)"/>
+    <circle cx="187" cy="205" r="2.5" fill="url(#gs)"/>
+
+    <!-- Shirt Collar & Red Rank Tabs (Tiết cổ áo) -->
+    <path d="M116 205L140 230L164 205L154 196H126L116 205Z" fill="#37753D"/>
+    <rect x="108" y="210" width="20" height="8.5" rx="3.5" transform="rotate(24 108 210)" fill="url(#rb)"/>
+    <rect x="154" y="218" width="20" height="8.5" rx="3.5" transform="rotate(-24 154 218)" fill="url(#rb)"/>
+
+    <!-- Chest Pockets & Brass Buttons -->
+    <rect x="92" y="242" width="32" height="24" rx="6" fill="#38773E" fill-opacity="0.7"/>
+    <path d="M92 248C92 244.7 94.7 242 98 242H118C121.3 242 124 244.7 124 248V250L108 256L92 250V248Z" fill="#5CA65C"/>
+    <rect x="156" y="242" width="32" height="24" rx="6" fill="#38773E" fill-opacity="0.7"/>
+    <path d="M156 248C156 244.7 158.7 242 162 242H182C185.3 242 188 244.7 188 248V250L172 256L156 250V248Z" fill="#5CA65C"/>
+    <circle cx="140" cy="244" r="4" fill="url(#gs)"/>
+    <circle cx="140" cy="264" r="4" fill="url(#gs)"/>
+
+    <!-- Military Belt with Gold Star Buckle -->
+    <rect x="76" y="276" width="128" height="14" rx="5" fill="#6B3F1D"/>
+    <rect x="128" y="274" width="24" height="18" rx="4" fill="url(#gs)"/>
+    <path d="M140 278.5L141.3 281.8L144.8 282L142.1 284.2L143 287.6L140 285.7L137 287.6L137.9 284.2L135.2 282L138.7 281.8L140 278.5Z" fill="#B45309"/>
+
+    <!-- Neck -->
+    <rect x="126" y="182" width="28" height="26" rx="12" fill="url(#sk)"/>
+
+    <!-- Ears -->
+    <circle cx="80" cy="144" r="14" fill="url(#sk)"/>
+    <circle cx="200" cy="144" r="14" fill="url(#sk)"/>
+
+    <!-- 3D Clay Head -->
+    <rect x="85" y="86" width="110" height="108" rx="52" fill="url(#sk)"/>
+    <!-- Neat Short Hair Under Helmet -->
+    <path d="M88 124C92 104 110 96 140 96C170 96 188 104 192 124C182 114 164 111 140 111C116 111 98 114 88 124Z" fill="#292524"/>
+    <ellipse cx="122" cy="120" rx="20" ry="10" fill="#FFFFFF" fill-opacity="0.24"/>
+
+    <!-- Friendly Eyes & Brows -->
+    <circle cx="118" cy="142" r="7" fill="#1E293B"/>
+    <circle cx="120.5" cy="139.5" r="2.4" fill="#FFFFFF"/>
+    <circle cx="162" cy="142" r="7" fill="#1E293B"/>
+    <circle cx="164.5" cy="139.5" r="2.4" fill="#FFFFFF"/>
+    <path d="M108 128C113 125 121 125 126 128" stroke="#292524" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M154 128C159 125 167 125 172 128" stroke="#292524" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Rosy Cheeks & Warm Smile -->
+    <circle cx="104" cy="156" r="13" fill="url(#ck)"/>
+    <circle cx="176" cy="156" r="13" fill="url(#ck)"/>
+    <path d="M128 164C133 171 147 171 152 164" stroke="#9A3412" stroke-width="3.8" stroke-linecap="round"/>
+
+    <!-- 3D Mũ Cối (Pith Helmet) -->
+    <path d="M76 106C76 61 103 36 140 36C177 36 204 61 204 106H76Z" fill="url(#hd)"/>
+    <ellipse cx="118" cy="60" rx="25" ry="11" transform="rotate(-18 118 60)" fill="#FFFFFF" fill-opacity="0.24"/>
+    <ellipse cx="140" cy="108" rx="82" ry="18" fill="url(#hb)"/>
+    <ellipse cx="140" cy="105" rx="74" ry="11" fill="#77C272" fill-opacity="0.45"/>
+
+    <!-- Red & Gold Star Military Emblem (Quân hiệu) -->
+    <circle cx="140" cy="76" r="16.5" fill="url(#rb)"/>
+    <circle cx="140" cy="76" r="14" stroke="#FDE047" stroke-width="1.6" stroke-opacity="0.8"/>
+    <path d="M140 65.8L142.8 72.5L150 73.1L144.5 77.7L146.2 84.8L140 81L133.8 84.8L135.5 77.7L130 73.1L137.2 72.5L140 65.8Z" fill="url(#gs)"/>
+
+    <!-- Right Arm Connected Cleanly from Right Shoulder UP to Helmet Brim (Proper Salute!) -->
+    <path d="M194 218C222 214 238 196 232 166C228 148 214 134 198 124" stroke="url(#slv)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Saluting Hand Touching Helmet Brim -->
+    <ellipse cx="195" cy="120" rx="15" ry="11" transform="rotate(-24 195 120)" fill="url(#sk)"/>
   </svg>
 </div>
 
