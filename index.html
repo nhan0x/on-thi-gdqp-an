@@ -155,15 +155,95 @@
   }
 
   @media (max-width: 900px) {
-    .bg-dongson { width: 420px; height: 420px; top: -80px; opacity: 0.045; }
-    .bg-hills { height: 110px; opacity: 0.35; }
-    .bg-cloud-1 { width: 76px; opacity: 0.5; }
-    .bg-cloud-2 { width: 64px; opacity: 0.45; }
-    .bg-star-1 { top: 18%; left: 4%; width: 22px; opacity: 0.45; }
-    .bg-star-2 { top: 22%; right: 5%; width: 18px; opacity: 0.4; }
-    .vn-flag-3d { left: -12px; bottom: 8px; width: 110px; opacity: 0.24; }
-    .vn-lotus-3d { left: 68px; bottom: 6px; width: 52px; opacity: 0.24; }
-    .soldier-3d { right: -16px; bottom: -8px; width: 158px; opacity: 0.26; }
+    .bg-dongson { width: 380px; height: 380px; top: -70px; opacity: 0.045; }
+    .bg-hills { height: 105px; opacity: 0.38; }
+    .bg-cloud-1 { width: 72px; top: 3%; left: 3%; opacity: 0.55; }
+    .bg-cloud-2 { width: 60px; top: 9%; right: 4%; opacity: 0.5; }
+    .bg-star-1 { top: 16%; left: 4%; width: 20px; opacity: 0.45; }
+    .bg-star-2 { top: 20%; right: 4%; width: 16px; opacity: 0.4; }
+    .vn-flag-3d { left: -6px; bottom: 72px; width: 92px; opacity: 0.22; }
+    .vn-lotus-3d { left: 60px; bottom: 70px; width: 46px; opacity: 0.22; }
+    .soldier-3d { right: -10px; bottom: 66px; width: 132px; opacity: 0.24; }
+  }
+
+  /* ========================================
+     MOBILE-FIRST COMPACT POLISH (<= 640px)
+     Fits Question + 4 Options in 1 phone screen
+     ======================================== */
+  @media (max-width: 640px) {
+    .home-wrap {
+      padding: calc(14px + var(--safe-top)) 14px calc(24px + var(--safe-bottom));
+      gap: 12px;
+    }
+    .hero-title { font-size: 1.38rem; }
+    .hero-sub { font-size: 0.82rem; }
+    .prefs-card { padding: 5px; gap: 4px; border-radius: 14px; }
+    .pref-btn { font-size: 0.72rem; padding: 8px 4px; gap: 4px; }
+    .quiz-grid { gap: 8px; }
+    .quiz-tile {
+      min-height: 94px;
+      padding: 13px 14px;
+      gap: 10px;
+      border-radius: 16px;
+    }
+    .quiz-tile.span-full { min-height: 70px; padding: 13px 14px; }
+    .quiz-index { width: 30px; height: 30px; font-size: 0.78rem; }
+    .quiz-tile-title { font-size: 0.94rem; }
+    .quiz-tile-range { font-size: 0.74rem; }
+
+    .topbar {
+      padding: calc(8px + var(--safe-top)) 12px 6px;
+      gap: 6px;
+    }
+    .top-btn { width: 36px; height: 36px; border-radius: 11px; }
+    .top-pill-center {
+      height: 36px;
+      padding: 0 11px;
+      gap: 6px;
+      font-size: 0.79rem;
+      max-width: calc(100vw - 140px);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .quiz-stage {
+      padding: 4px 12px 12px;
+      gap: 10px;
+    }
+    .question-card {
+      padding: 15px 15px 16px;
+      border-radius: 18px;
+    }
+    .q-kicker { margin-bottom: 8px; }
+    .q-stem {
+      font-size: 0.98rem;
+      line-height: 1.48;
+    }
+    .options-stack { gap: 8px; }
+    .opt-card {
+      min-height: 50px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      gap: 10px;
+    }
+    .opt-key { width: 28px; height: 28px; font-size: 0.78rem; border-radius: 9px; }
+    .opt-label { font-size: 0.9rem; line-height: 1.42; }
+    .opt-check { width: 22px; height: 22px; }
+
+    .bottom-dock {
+      padding: 8px 12px calc(10px + var(--safe-bottom));
+      gap: 6px;
+    }
+    .dock-feedback { font-size: 0.82rem; height: 20px; }
+    .dock-btn-ghost, .dock-btn-primary { height: 44px; font-size: 0.9rem; border-radius: 12px; }
+
+    .auth-card { padding: 22px 16px 20px; border-radius: 20px; }
+    .auth-title { font-size: 1.25rem; }
+
+    .result-wrap { padding: 6px 12px calc(28px + var(--safe-bottom)); gap: 12px; }
+    .result-hero { padding: 20px 15px 16px; border-radius: 20px; }
+    .q-jump-grid { gap: 6px; }
+    .q-jump-cell { height: 38px; border-radius: 10px; font-size: 0.8rem; }
   }
 
   /* ========================================
@@ -1118,7 +1198,7 @@
     border: 1.5px solid var(--hairline);
     background: var(--canvas);
     font: inherit;
-    font-size: 0.96rem;
+    font-size: 16px;
     font-weight: 500;
     color: var(--ink);
     outline: none;
@@ -2485,6 +2565,33 @@ document.addEventListener('keydown', (e) => {
     render();
   }
 });
+
+// Lightweight passive horizontal swipe on mobile (left = next, right = prev)
+let touchStartX = 0;
+let touchStartY = 0;
+appEl.addEventListener('touchstart', (e) => {
+  if (state.view !== 'quiz' || state.mode !== 'single' || state.sheetOpen || e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+appEl.addEventListener('touchend', (e) => {
+  if (state.view !== 'quiz' || state.mode !== 'single' || state.sheetOpen || !touchStartX) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+  touchStartX = 0;
+  if (dy > 45 || Math.abs(dx) < 65) return;
+  clearAutoTimer();
+  if (dx < 0 && state.currentIdx < state.sessionItems.length - 1) {
+    state.currentIdx++;
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (dx > 0 && state.currentIdx > 0) {
+    state.currentIdx--;
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}, { passive: true });
 
 render();
 </script>
